@@ -348,6 +348,11 @@ All of them use just the board.
 
 ## 4.  The pieces, and where they live
 
+**Drafted so far, 2026-12-11:**  Chapters 1 and 2, in `lessons/chapters/`, with
+their plans and verification scripts in `lessons/chapters/planning/`, and their
+sketches in `examples/`.  Every line of code is compiled.  Nothing has been run
+on a board yet:  `grep -rn 'BOARD:' lessons/chapters` lists what to check.
+
 The layout copies Processing-Sprite's, so its tools and its PROCESS.md carry
 over with a few changes.
 
