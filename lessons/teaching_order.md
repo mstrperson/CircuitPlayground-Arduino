@@ -8,7 +8,7 @@ their own.
 |---|---|---|
 | 1  Hello, Board | 1 | [written out in full](lesson_01_hello_board/lesson_01_hello_board.md) |
 | 2  Color Is Weird | 2 | [written out in full](lesson_02_color_is_weird/lesson_02_color_is_weird.md) |
-| 3  Press Play | 1 | order below |
+| 3  Press Play | 1 | order below, and [planned](chapters/planning/chapter_03_plan.md) |
 | 4  Read the Room | 1 | order below |
 | 5  Touch | 2 | order below |
 | 6  Build Your Gadget | 3 | order below |
@@ -32,9 +32,8 @@ of Lesson 3 will be 3.1, and a second day carries the count on.
 
 The teacher's part describes what to be prepared for, in full sentences, and leaves
 the wording to the teacher.  Its labels, and the thinking behind the course, are in
-[`teacher_front.md`](chapters/teacher_front.md).  Lesson 1 is written this way.
-Lesson 2 is still in the first, more scripted form, and gets rewritten once Jason
-has marked up Chapter 1.
+[`teacher_front.md`](chapters/teacher_front.md).  Lessons 1 and 2
+are written this way.
 
 **Predict and explain.**  Sometimes students predict what they'll see.  Sometimes they
 see the exciting thing first, and then try to explain it.  Either way, the reason comes
@@ -173,10 +172,9 @@ does this."
 ## To check before Lessons 3 to 6 get full plans
 
 The calls in these tables were compiled on 2026-12-30:  the buttons, the tones,
-the sensors, the night light, the touch pads, and both `#define` mistakes.  None
-of it has been run on a board.  Still to find out from a real one:
+the sensors, the night light, the touch pads, and both `#define` mistakes.  Lesson 3's
+were run on a board on 2026-12-31;  the rest haven't been.  Still to find out from a real one:
 
-- which way the slide switch reads true
+- whether the slide switch reads false at the `-` end (it reads true at the `+` end)
 - the light, sound, and touch numbers in an ordinary classroom
-- how long the silent gap after a note really sounds
 - whether a finger moves the thermometer enough to see in six minutes
