@@ -387,15 +387,21 @@ of path they liked on Day 1 or try another kind.
 what the board showed for each is plenty to talk about.
 
 **What to listen for in *Fool the sensor*.**  With nothing held up, the board still
-measures the room and pixel `1`'s sideways light.  On our board that came to about `90`,
-`100`, and `115`, before `gamma8()`.  The laptop screen is the interesting one.  A red
-screen is shining during all three flashes, so it should add about the same amount to
-all three numbers, and the copy should come out pale instead of red.  Nobody has tried
-the screen on a board yet, so try it before class.
+measures the room and pixel `1`'s sideways light.  On our board each number
+came out between about `70` and `130`, before `gamma8()`, and changed from one second to
+the next.  So pixel `6` may change color with nobody touching anything.  The room's
+lights are the likely reason, since many of them flicker too fast for us to see.
+
+**The red screen is a surprise.**  Pixel `6` goes dark, and students will think it broke.
+Without the `gamma8()` lines it comes up white.  The screen looks bright red to us, and
+the sensor hardly notices it.  What the sensor does see is pixel `1`'s own flashes,
+bouncing off the glass.  A shiny thing bounces back every color, and all three together
+make white.  The numbers are small, around `10` to `15`, so `gamma8()` turns them all into
+`0`.  Ask what the screen blocks, and then ask what's shiny.
 
 **What to listen for in *Change the color*.**  Trading red and blue turns a red thing
-blue.  `255 - red` gives the opposite:  a red thing should come out blue-green, and
-something dark should come out bright.
+blue.  `255 - red` gives the opposite:  a red thing comes out blue-green and
+bright.
 
 **Be ready for** a red alarm that goes off for orange, for pink, and for a bare hand.  The board is doing
 what the `if` says, because red really is the biggest number for all of those.  Ask what
@@ -441,5 +447,6 @@ find a color?  Finish with things the board got wrong, and what students think h
 Every Check in this lesson was tried on a real Classic, on one Mac, by eye.  The moving
 light in 2.6 was filmed there, and the numbers in *Two numbers, one color* and *Fool the
 sensor* were read back from it.  Colors depend on the room and the diffuser, so look at
-your own board in your own room before class.  Still to try:  a plain green thing, the
-red laptop screen, *Red alarm*, and *Change the color*.
+your own board in your own room before class.  *Red alarm*, the red
+laptop screen, and *Change the color* were tried there too.  Still to try:  a plain green
+thing.

@@ -350,13 +350,15 @@ Shiny things bounce back every color.  Teal is a mix, so it's hard to copy.
 
 **Be the sensor.**  Two people, no keyboards.  Send them to find a partner.
 
-**Fool the sensor.**  Keep the reason to yourself:  any light that's on during all three
-flashes adds to all three numbers, and that makes the copy paler.
+**Fool the sensor.**  Keep the reason to yourself:  the sensor only knows how much light
+got to it, and it can't tell where the light came from.
 - *Nothing held up, and pixel `6` still shows something:*  ask what light is left in the
   room, and what pixel `1` is doing.
-- *The red screen:*  ask whether the screen turns off during the green flash.  Then ask
-  what that does to the green number.  Nobody has checked this one for you, so ask what
-  their board really did, and believe it.
+- *The red screen, and pixel `6` is dark:*  nothing is broken.  The numbers are so small
+  that `gamma8()` turns them into `0`.  Ask what `gamma8(32)` hands back, in 2.10.
+- *The red screen without `gamma8()`, and pixel `6` is white:*  the sensor hardly notices
+  the screen, and sees pixel `1`'s flashes bouncing off the glass.  Ask what a shiny thing
+  bounced back in 2.9.
 
 **Red alarm.**  *If it goes off for everything,* ask which number is biggest for the thing
 they're holding, and how much bigger it would have to be for a really red thing.  *If it

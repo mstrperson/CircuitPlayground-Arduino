@@ -437,11 +437,14 @@ want.  The star is **Made It Mine**, the goal for everyone.
 > did that light come from?
 >
 > **Keep going.**  Fill your laptop's screen with bright red.  Make a guess, and then
-> hold the eye close to the screen.  Does pixel `6` turn red?  Think about what the
-> screen is doing during each of the three flashes.
+> hold the eye almost touching the screen.  What does pixel `6` show?  Now take out
+> the three `gamma8()` lines and try it again.  Glass is shiny, so whose light is the
+> sensor seeing?
 >
 > ⭐ **Made It Mine.**  I can make the board show the wrong color whenever I want to, and
-> I can explain where the extra light comes from.
+> I can explain where the light it saw came from.
+
+<!-- BOARD:  checked on a real Classic, by eye and by reading its numbers.  Red screen:  pixel 6 is dark with gamma8(), and white without it.  lightSensor() reads 0 to 5 against the red screen, and senseColor() about 10, 15, 15, which is pixel 1's flash off the glass.  Red alarm works too.  Change the color:  with red held up, the trade shows blue and 255 - red shows blue-green. -->
 
 > **Path:  Red alarm**
 >
