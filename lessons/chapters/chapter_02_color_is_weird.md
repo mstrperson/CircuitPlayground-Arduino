@@ -17,11 +17,6 @@ You'll need a **diffuser** both days:  plain paper, tissue paper, or gauzy cloth
 to hold over the lights.  They're too bright to look at up close, and a diffuser
 spreads each one into a soft glow.
 
-> **Ask Sparky.**  This lesson's Sparky opens from the button on the Lesson 2
-> page on Canvas.  Good things to ask it:  "why does my color look different on
-> the board?", "which pixel is number 0?", or "what does uint8_t mean?"  Tell it
-> you're on Lesson 2.
-
 ---
 
 # Day 1 - Same numbers, different light
@@ -179,16 +174,110 @@ The pixel really is putting out half the light.  Your eyes are good at telling d
 lights apart, and bad at telling bright ones apart, so the top half of the numbers
 all look pretty bright.
 
-## 2.6  Match your own color
+## 2.6  Pick a path
 
-**Your turn.**  Take the color you gave your character last quarter.  Put it on a
-pixel, and change its three numbers until it looks like the one on your screen.
-Write down which numbers it took.
+Your ring is lit, and you know two reasons a color can surprise you.  Pick a path,
+and switch whenever you want.  The star at the end of each one is **Made It Mine**,
+the goal for everyone.
 
-**Optional:**  light all ten pixels, a rainbow around the ring.
+> **Path:  Match your color**
+>
+> **Start here.**  Take the color you gave your character last quarter, and put it on
+> pixel `0`.  Look at it beside your screen.  Change one number at a time until the
+> two look alike, and write down what it took.
+>
+> **Keep going.**  Fill the ring with the rest of your game's colors, or with a
+> rainbow.  Which color is the hardest one to match?
+>
+> ⭐ **Made It Mine.**  My pixel looks as close to my screen as I can get it, and I can
+> say which number I changed the most, and why.
 
-In the last five minutes of class, record a video of your ring with the diffuser on.
-Turn in your sketch and the video on Canvas.
+> **Path:  Color by number**
+>
+> **Start here.**  Find a partner, and close the laptops.  Write three color numbers
+> on paper.  Your partner says what a *pixel* would show, and what a *screen* would
+> show.  Then trade.
+>
+> **Keep going.**  Go the other way.  Name something, like a lime or a sunset, and
+> your partner writes three numbers for it.  Then open a laptop and try them.
+>
+> ⭐ **Made It Mine.**  I wrote the numbers for a color on paper, I said what the pixel
+> would show, and I tried it to find out.
+
+> **Path:  Two numbers, one color**
+>
+> **Start here.**  Delete the `setBrightness(255)` line.  Set pixel `5` to
+> `13, 0, 0` and pixel `6` to `24, 0, 0`, and Upload.  They're faint, so lift the
+> diffuser to look.  Then put the diffuser and the `setBrightness(255)` line back,
+> and look again.
+>
+> **Keep going.**  `24` and `25` are only one apart.  Delete the line again, and see
+> whether they match.  Keep counting up.  Where's the next number that changes the
+> light?
+>
+> ⭐ **Made It Mine.**  I found my own two numbers that the board turns into the same
+> light, and I can explain why they match.
+
+> **Path:  Even steps**
+>
+> **Start here.**  `255`, `128`, `64`, and `32` don't look like even steps.  Pick
+> five reds for pixels `5` to `9` that do, from as bright as they go down to nearly
+> off.
+>
+> **Keep going.**  Try your same five numbers in blue, and then in green.  Do they
+> still look even?  Then try ten steps, all the way around the ring.
+>
+> ⭐ **Made It Mine.**  My partner agrees that my steps look even, and I can say what's
+> strange about the numbers it took.
+
+> **Path:  Make it move**
+>
+> **Start here.**  Take the colors out of `setup()`.  In `loop()`, light pixel `0`,
+> wait, and turn it off with `0, 0, 0`.  Do the same for pixel `1`, and then `2`.
+>
+> **Keep going.**  That's a lot of lines that say the same thing.  Write a function
+> for one hop, below `loop()`:
+>
+> ```cpp
+> void hop(int pixel) {
+>   CircuitPlayground.setPixelColor(pixel, 0, 0, 255);
+>   delay(200);
+>   CircuitPlayground.setPixelColor(pixel, 0, 0, 0);
+> }
+> ```
+>
+> `int pixel` is a box, and you fill it when you use the function.  `hop(0);` lights
+> pixel `0`, and `hop(7);` lights pixel `7`.  Now send a light around the ring, or
+> back and forth.
+>
+> ⭐ **Made It Mine.**  A light travels my ring the way I planned, and I can point to
+> the line that turns the old one off.
+
+<!-- BOARD:  hop(0), hop(1), hop(2) filmed on a real Classic:  one light walks 0, 1, 2 and starts over.  At the default brightness the board stores 13 and 24 both as 1, and 25 as 2;  read back from the board. -->
+
+> **Ask Sparky.**  Start your path first, and then say what you tried and what the
+> ring did.  Good things to ask:  "I'm matching orange, and it looks too yellow.
+> Which number would you change?", "My light moves, but the old ones stay on.  What
+> should I check?", or "What else could a ring of ten lights do?"  The button is on
+> the Lesson 2 page on Canvas.
+
+### Hand it in
+
+The last five minutes of class are for turning in your work.  Stop where you are.
+
+1. Put the diffuser on, and record ten seconds of your ring in **Photo Booth**.
+2. Open the Lesson 2, Day 1 assignment on Canvas.  Turn in the sketch from your path,
+   and the video.
+3. Add a sentence or two about what you found out.
+
+### Where am I today?
+
+| Level | What it looks like |
+|---|---|
+| **Getting Started** | My ring is dark.  **Next step:**  press Verify and read the message, or look for `CircuitPlayground.begin();` in `setup()`. |
+| **Got It Working** | The colors from 2.2 are lit on my ring. |
+| **Made It Mine** ⭐ | …and I did what the star on my path says.  This is the goal for everyone. |
+| **Went Beyond** | …and I took it somewhere the lesson didn't ask for. |
 
 ---
 
@@ -309,18 +398,104 @@ same box.  Upload, and hold up your red thing again.
 
 <!-- BOARD:  checked by eye on a real Classic:  shiny red is distinctly redder, a duller red comes out darker, pale blue copies well, teal is harder. -->
 
-## 2.11  What does it see well?
+## 2.11  Pick a path
 
-**Your turn.**  Try at least five things:  something bright, something dark,
-something shiny, something white, and something black.  Which ones does pixel `6`
-copy best?  Which ones does it get wrong, and what does it show?
+Your board can look at a color and copy it.  Pick a path, and switch whenever you
+want.  The star is **Made It Mine**, the goal for everyone.
 
-**Optional:**  show the sensed color on all ten pixels, with ten
-`setPixelColor()` lines.
+> **Path:  Color hunt**
+>
+> **Start here.**  Try at least five things:  something bright, something dark,
+> something shiny, something white, and something black.  Write down what each one is,
+> and what pixel `6` shows.
+>
+> **Keep going.**  Pick one that came out wrong.  Which of the three numbers do you
+> think was too big?  Find something else that goes wrong the same way.
+>
+> ⭐ **Made It Mine.**  I found one thing the board copies well and one it gets wrong,
+> and I can say why I think it missed.
 
-In the last five minutes of class, record a video of three things held up to the eye.
-Say what each one is as you hold it up.  Turn in your `ColorSensor` sketch and the
-video on Canvas.
+> **Path:  Be the sensor**
+>
+> **Start here.**  Find a partner, and leave the keyboards alone.  Secretly pick
+> something in the room with a strong color.  Say how much of each flash would bounce
+> back:  "red, a lot;  green, a little;  blue, a little."  Your partner finds the
+> thing.
+>
+> **Keep going.**  Use numbers from `0` to `255`.  Then try something white,
+> something black, and something purple.  Hold each one up to the board, and see
+> whether it agrees with you.
+>
+> ⭐ **Made It Mine.**  My partner found my color from what I said, and I can explain
+> what bounces back from something white and something black.
+
+> **Path:  Fool the sensor**
+>
+> **Start here.**  Hold up nothing at all.  Does pixel `6` still show something?  Where
+> did that light come from?
+>
+> **Keep going.**  Fill your laptop's screen with bright red.  Make a guess, and then
+> hold the eye close to the screen.  Does pixel `6` turn red?  Think about what the
+> screen is doing during each of the three flashes.
+>
+> ⭐ **Made It Mine.**  I can make the board show the wrong color whenever I want to, and
+> I can explain where the extra light comes from.
+
+> **Path:  Red alarm**
+>
+> **Start here.**  Your three boxes are just numbers, so an `if` can compare them.
+> Add this right before `delay(1000);`, and hold up something red:
+>
+> ```cpp
+>   if (red > green && red > blue) {
+>     CircuitPlayground.redLED(true);
+>   } else {
+>     CircuitPlayground.redLED(false);
+>   }
+> ```
+>
+> **Keep going.**  What sets it off that shouldn't?  Make it pickier:
+> `red > green + 20`.  Or have the ring light up one way for red things and another
+> way for blue ones.
+>
+> ⭐ **Made It Mine.**  My board does something I chose when it sees the color I chose,
+> and I can explain the `if` that decides.
+
+> **Path:  Change the color**
+>
+> **Start here.**  In the `setPixelColor(6, …)` line, trade two of the boxes:
+> `blue, green, red`.  Make a guess, and then hold up something red.
+>
+> **Keep going.**  `255 - red` is big when `red` is small.  Do that to all three, and
+> see what a color turns into.  Then use more of the ring, so the real color and yours
+> show side by side.
+>
+> ⭐ **Made It Mine.**  My board turns every color into a different one, by a rule I
+> picked, and I can say ahead of time what it will do to red.
+
+> **Ask Sparky.**  Good things to ask today:  "It copies my blue folder, and my green
+> pencil comes out grey.  How could I find out why?", "My red alarm goes off for
+> everything.  What should I check?", or "What could I make with a board that knows
+> colors?"  Say what you tried first.
+
+### Hand it in
+
+The last five minutes of class are for turning in your work.
+
+1. Record ten seconds in **Photo Booth**.  Hold things up to the eye, and say what
+   each one is.
+2. Open the Lesson 2, Day 2 assignment on Canvas.  Turn in your `ColorSensor` sketch,
+   and the video.
+3. Add a sentence or two about what you found out.
+
+### Where am I today?
+
+| Level | What it looks like |
+|---|---|
+| **Getting Started** | Pixel `6` isn't showing a color yet.  **Next step:**  press Verify, and check that your three boxes say `uint8_t`. |
+| **Got It Working** | Pixel `6` lights up in a color when I hold something against the eye. |
+| **Made It Mine** ⭐ | …and I did what the star on my path says.  This is the goal for everyone. |
+| **Went Beyond** | …and I took it somewhere the lesson didn't ask for. |
 
 ---
 
@@ -336,6 +511,7 @@ the board flashes three colors to work out one.
 |---|---|
 | `CircuitPlayground.setPixelColor(pixel, r, g, b)` | 2.1 |
 | `CircuitPlayground.setBrightness(0 to 255)` | 2.3 |
+| a function with a box to fill, `void hop(int pixel)` | 2.6 |
 | `CircuitPlayground.clearPixels()` | 2.8 |
 | `uint8_t`, and three variables in one line | 2.8 |
 | `CircuitPlayground.senseColor(red, green, blue)` | 2.8 |

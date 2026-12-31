@@ -35,12 +35,27 @@ grep -v gamma8 "$D2" | state Sensor;                                            
 sed 's/uint8_t red, green, blue;/int red, green, blue;/' "$D2" | state IntBoxes;                 expect IntBoxes "error: cannot bind non-const lvalue reference of type 'uint8_t&'"
 state Gamma < "$D2";                                                                             expect Gamma ""
 
+# The paths, 2.6
+perl -ne 'print unless /setPixelColor/' "$D1" | perl -0pe 's/void loop\(\) \{\n\}/void loop() {\n  hop(0);\n  hop(7);\n}\n\nvoid hop(int pixel) {\n  CircuitPlayground.setPixelColor(pixel, 0, 0, 255);\n  delay(200);\n  CircuitPlayground.setPixelColor(pixel, 0, 0, 0);\n}/' | state Hop
+grep -q 'void hop' "$S/Hop/Hop.ino" || { echo "FAIL  Hop wasn't built from the listing"; fail=1; }
+expect Hop ""
+grep -v setBrightness "$D1" | perl -pe 's/(  CircuitPlayground.setPixelColor\(4, 10, 10, 10\);.*\n)/$1  CircuitPlayground.setPixelColor(5, 13, 0, 0);\n  CircuitPlayground.setPixelColor(6, 24, 0, 0);\n/' | state TwoNumbers; expect TwoNumbers ""
+
+# The paths, 2.11
+ALARM='  if (red > green && red > blue) {\n    CircuitPlayground.redLED(true);\n  } else {\n    CircuitPlayground.redLED(false);\n  }\n'
+perl -pe "s/^(  delay\(1000\);)/$ALARM\$1/" "$D2" | state RedAlarm;                               expect RedAlarm ""
+sed 's/red > green \&\& red > blue/red > green + 20/' "$S/RedAlarm/RedAlarm.ino" | state Pickier;   expect Pickier ""
+grep -q 'red > green + 20' "$S/Pickier/Pickier.ino" || { echo "FAIL  Pickier wasn't changed"; fail=1; }
+sed 's/(6, red, green, blue)/(6, blue, green, red)/' "$D2" | state Trade;                        expect Trade ""
+sed 's/(6, red, green, blue)/(6, 255 - red, 255 - green, 255 - blue)/' "$D2" | state Opposite;   expect Opposite ""
+for s in Trade Opposite; do cmp -s "$D2" "$S/$s/$s.ino" && { echo "FAIL  $s wasn't changed"; fail=1; }; done
+
 # The tables, from the library's source
 python3 -I - "$LIB/Adafruit_Circuit_Playground.h" "$LIB/utility/Adafruit_CPlay_NeoPixel.h" <<'PY'
 import re, sys
 h = open(sys.argv[1]).read()
 b = int(re.search(r'bool begin\(uint8_t brightness = (\d+)\)', h).group(1))
-print(f"begin() brightness {b}:  " + ", ".join(f"{c}->{(c*(b+1))>>8}" for c in (255,150,128,80,13,12,10)))
+print(f"begin() brightness {b}:  " + ", ".join(f"{c}->{(c*(b+1))>>8}" for c in (255,150,128,80,37,36,25,24,13,12,10)))
 t = open(sys.argv[2]).read()
 g = [int(x, 0) for x in re.findall(r'0x[0-9A-Fa-f]+|\d+', re.search(r'_NeoPixelGammaTable\[256\][^{]*\{(.*?)\}', t, re.S).group(1))]
 print("gamma8:  " + ", ".join(f"{c}->{g[c]}" for c in (255,192,128,64,32)))

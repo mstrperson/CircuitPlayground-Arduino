@@ -250,7 +250,7 @@ and compare.  Jason shows parts of Technology Connections' *Brown; color is
 weird* (<https://www.youtube.com/watch?v=wh4aWZRtTwU>).  Its point, that brown
 is dark orange seen next to something brighter, is the NeoPixel's problem
 exactly:  a single pixel has nothing beside it.  Which parts of the video to
-show is Jason's;  the lesson plan leaves a place for the timestamps.
+show is Jason's:  0:00 to 0:57, 3:27 to 5:10, and 7:21 to 10:43 (2026-12-31).
 
 What students should find, every one to be checked on a real board before a
 lesson says it:
@@ -493,8 +493,12 @@ What a Sparky has to know about the Classic:
 ## 8.  Handing in
 
 Two things for every assignment:  the code and the video.  Both go to Canvas in the
-last five minutes of class, because there's no homework.  That makes the SketchZipper
-changes below a must before Lesson 1:  students need to zip a sketch in under a minute.
+last five minutes of class, because there's no homework.
+
+**SketchZipper can wait** (Jason, 2026-12-31):  *"it is less important here since we
+don't need multiple tabs in Arduino right away if ever."*  A sketch with one tab is one
+`.ino` file, so students upload that file.  The changes below are still worth making,
+but no lesson waits on them.
 
 **The code.**  Processing's hand-in is SketchZipper, which puts a zip on the
 Desktop.  It only reads Processing's sketchbook and only counts a folder as a

@@ -23,6 +23,23 @@ where feedback is most useful.
 > | Step 7 | 2.10 |
 > | Day 2's Your turn, 2.7 | 2.11 |
 
+> **Paths, 2026-12-31.**  2.6 and 2.11 are now five paths each, and every path has its
+> own *Made It Mine* star.  Both days end with a five-minute hand-in and the four
+> levels.  The **Ask Sparky** box moved from the opening to the end of each set of paths.
+>
+> | | Day 1, 2.6 | Day 2, 2.11 |
+> |---|---|---|
+> | makes something | Match your color | Change the color |
+> | with a partner, no keyboard | Color by number | Be the sensor |
+> | breaks something, or a puzzle | Two numbers, one color | Fool the sensor |
+> | careful looking | Even steps | Color hunt |
+> | builds toward a bigger program | Make it move | Red alarm |
+>
+> *Read from the board:*  at the default brightness it stores `13` and `24` as `1`, `25`
+> and `36` as `2`, and `37` as `3`.  With nothing over the eye, `senseColor()` gave about
+> `88, 100, 114` on one afternoon in one room.  *Filmed:*  `hop()`.  *Not tried yet:*  the red
+> screen, `RedAlarm`, trading the boxes, and `255 - red`.
+
 ---
 
 ## 1.  Sources read
@@ -33,7 +50,8 @@ where feedback is most useful.
   it.
 - Technology Connections, *Brown; color is weird*, by title only.  The chapter
   says what the video argues in one paragraph (2.3) and leaves the showing to
-  Jason.  Its timestamps are still his to pick.
+  Jason.  He picked 0:00 to 0:57, 3:27 to 5:10, and 7:21 to 10:43 on
+  2026-12-31, about six minutes.
 - The `Adafruit_Circuit_Playground` library, 1.12.0:  `begin()`'s default
   brightness, `setPixelColor()`, `setBrightness()`, `clearPixels()`,
   `senseColor()`, and the gamma table.  **Most of what the chapter says about

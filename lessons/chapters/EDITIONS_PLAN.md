@@ -173,8 +173,7 @@ are a very wide group in this regard."*
 - **In the student version nothing ranks them:**  one color, no order, no word about
   difficulty.  The teacher version says what each exercises and who it often suits.
 - **Sparky comes in here,** and not before.  The **Ask Sparky** box goes after the last
-  path (`COURSE_PLAN.md`, 7).  Chapter 2's is still in the old place, and moves when
-  Lesson 2 is rewritten.
+  path (`COURSE_PLAN.md`, 7).  A two-day chapter has one for each day.
 - **One standard for all of them:**  can the student explain their program?
 - **They need time.**  Chapter 1's work time went from seven minutes to thirteen (eleven, once
   the hand-in moved into class), by
