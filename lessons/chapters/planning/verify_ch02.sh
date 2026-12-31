@@ -1,7 +1,7 @@
 #!/bin/bash
 # Rebuilds every code state in Chapter 2, checks the quoted error, and prints the
 # two tables the chapter takes from the library's own code:  what begin()'s
-# brightness does to a color number (2.2), and gamma8() (Step 7).
+# brightness does to a color number (2.3), and gamma8() (2.10).
 # Compiles only:  what the board does is checked by hand (chapter_02_plan.md, 5).
 #
 #   lessons/chapters/planning/verify_ch02.sh

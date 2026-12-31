@@ -4,6 +4,25 @@ The reasoning behind [`chapter_02_color_is_weird.md`](../chapter_02_color_is_wei
 written while drafting it on 2026-12-11, for Jason to mark up.  Section 8 is
 where feedback is most useful.
 
+> **Shortened 2026-12-30.**  Jason:  the chapters should be shorter and follow the
+> teacher's talks.  Each section now has the same number as its talk in
+> [`lesson_02_color_is_weird.md`](../../lesson_02_color_is_weird/lesson_02_color_is_weird.md).  The section and Step
+> numbers below are the first draft's.  Where they went:
+>
+> | First draft | Now |
+> |---|---|
+> | 2.1, Step 1 | 2.1 |
+> | Step 2 | 2.2 |
+> | 2.2, Step 3 | 2.3 |
+> | 2.3, Step 4 | 2.4;  the bright orange neighbor is cut |
+> | 2.4 | 2.5 |
+> | Day 1's Your turn | 2.6 |
+> | 2.5 | 2.7, 2.8 |
+> | Step 5 | 2.8;  holding it farther away is cut |
+> | 2.6, Step 6 | 2.9 |
+> | Step 7 | 2.10 |
+> | Day 2's Your turn, 2.7 | 2.11 |
+
 ---
 
 ## 1.  Sources read

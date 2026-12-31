@@ -30,4 +30,19 @@ perl -0pe 's/(begin\(\);\n)\}\n\nvoid loop\(\) \{\n((?:.*\n){4})\}/$1$2}\n\nvoid
 grep -q 'void loop() {$' "$S/Once/Once.ino" && [ "$(grep -c redLED "$S/Once/Once.ino")" = 2 ];  expect Once ""
 sed 's/delay(500)/delay(5)/' "$SRC" | state Fast;                                expect Fast ""
 perl -0pe 's/(redLED\(false\);.*\n)  delay\(500\);.*\n/$1/' "$SRC" | state NoSecondDelay; expect NoSecondDelay ""
+# 1.6, Send a message:  dot(), and a dash() a student might write
+{ sed '/^void loop/,$d' "$SRC"; cat <<'INO'; } | state Morse
+void loop() {
+  dot(); dot(); dot();
+  dash(); dash(); dash();
+  dot(); dot(); dot();
+  delay(1000);
+}
+
+INO
+CH=lessons/chapters/chapter_01_hello_board.md
+sed -n '/^> void dot() {/,/^> }/p' "$CH" | sed 's/^> //' > "$S/dot.txt"
+[ -s "$S/dot.txt" ] || { echo "FAIL  no dot() in the chapter"; fail=1; }
+{ cat "$S/dot.txt"; perl -0pe 's/dot\(\)/dash()/; s/200/600/' "$S/dot.txt"; } >> "$S/Morse/Morse.ino"
+expect Morse ""
 exit $fail

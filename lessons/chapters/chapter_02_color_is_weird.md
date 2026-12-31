@@ -5,35 +5,17 @@ look back.*
 
 ---
 
-You spent last quarter mixing colors from three numbers.  `color(255, 80, 80)`
-made your first blob that pink-red, and the Color Selector handed you any color
-you wanted.  The ten lights on your board take the same three numbers, in the
-same order.
+The ten lights on your board take the same three color numbers you used all last
+quarter.  So type in your favorite Processing color, and it should look the same.
+It doesn't.  This chapter finds out why, and then the board gets to look at color
+too.
 
-So type your favorite Processing color into one of them, and it should look the
-same.  It doesn't.  Some colors come out close, some come out wrong, and a few
-don't show up at all.  This chapter finds out why, and the answer is partly the
-board and partly your eyes.
+It takes two meetings.  Sections 2.1 to 2.6 are the first, and 2.7 to 2.11 are the
+second.
 
-Then the board gets to look at color too.  It has a sensor that can tell what
-color you hold up to it, more or less.  The *more or less* is the interesting
-part.
-
-This chapter takes two meetings, and does it in four moves.
-
-| Part | The idea |
-|---|---|
-| One | **Same numbers, different light.**  Processing's colors on the ring, and the board turning itself down. |
-| Two | **Why brown disappears.**  What color depends on, besides the three numbers. |
-| Three | **The board can see.**  A sensor that reads a color, and a pixel that copies it. |
-| Four | **Washed out.**  Why the copy looks paler than the real thing. |
-
-Parts One and Two are the first meeting.  Parts Three and Four are the second.
-
-You'll need a **diffuser** both days:  a piece of plain paper, tissue paper, or
-gauzy cloth to hold over the lights.  The lights are too bright to look at up
-close, and a diffuser spreads each one into a soft glow you can actually see
-the color of.
+You'll need a **diffuser** both days:  plain paper, tissue paper, or gauzy cloth
+to hold over the lights.  They're too bright to look at up close, and a diffuser
+spreads each one into a soft glow.
 
 > **Ask Sparky.**  This lesson's Sparky opens from the button on the Lesson 2
 > page on Canvas.  Good things to ask it:  "why does my color look different on
@@ -42,21 +24,17 @@ the color of.
 
 ---
 
-# Part One - Same numbers, different light
+# Day 1 - Same numbers, different light
 
 ## 2.1  Ten pixels
 
-The ten lights in the ring are called **NeoPixels**.  Each one is really three
-tiny lights packed together, a red one, a green one, and a blue one.  Your three
-numbers set how bright each of the three shines, and your eye mixes them into one
-color.  That's RGB, exactly as it worked on your screen.
+The ten lights in the ring are called **NeoPixels**.  Each one is three tiny
+lights packed together:  red, green, and blue.  Your three numbers set how bright
+each one shines, and your eye mixes them into one color.
 
-The pixels are numbered `0` to `9`.  The first one is number `0`, which is how
-counting works in most programming.
+The pixels are numbered `0` to `9`.
 
-Make a new sketch, and save it as `ColorIsWeird`.
-
-**Build it.**  Type this in.
+**Build it.**  Make a new sketch, save it as `ColorIsWeird`, and type this in.
 
 ```cpp
 // Lesson 2 - Color Is Weird
@@ -71,38 +49,20 @@ void loop() {
 }
 ```
 
-`setPixelColor()` takes four numbers.  The first is which pixel.  The other three
-are red, green, and blue, from `0` to `255`.  The color is Chapter 1's blob, from
-last quarter.
-
-Upload it.
+`setPixelColor()` takes four numbers:  which pixel, then red, green, and blue.
+This color is your first blob's, from last quarter.  A pixel keeps its color until
+you give it a new one, so once, in `setup()`, is enough.
 
 > **Check.**  One pixel lights up, a dim pink-red.
 
 <!-- BOARD:  check on a real Classic, and say which pixel 0 is in the plan. -->
 
-> **Aside:  why `setup()` is enough**
->
-> Last quarter, drawing your blob in `setup()` made it disappear, because
-> `draw()` painted the background over it sixty times a second.  `loop()` paints
-> no background.  A pixel keeps the last color you gave it until you give it a
-> new one, so setting it once in `setup()` is enough, and `loop()` can be empty.
+**Your turn.**  Change the `0` to `9`, then `1`, then `5`, and Upload each time.
+Work out which way the numbers go around the ring.
 
-## Step 1 - Find them
+## 2.2  Processing's colors, side by side
 
-Which one is pixel `0`?  It's the one that lit up.
-
-**Build it.**  Change the `0` in `setPixelColor()` to `9`, and Upload.  Then try
-`1`, and `5`.
-
-**Your turn.**  Work out where the pixels are, and which way the numbers go
-around the ring.  Mark pixel `0` on your diffuser, or remember where it is
-compared to the USB plug.  You'll use the numbers all chapter.
-
-## Step 2 - Processing's colors, side by side
-
-**Build it.**  Put the first line back to pixel `0`, and add four more pixels
-under it, each with a color from last quarter:
+**Build it.**  Put the first line back to pixel `0`, and add four more pixels:
 
 ```cpp
 void setup() {
@@ -115,29 +75,25 @@ void setup() {
 }
 ```
 
-Before you upload, open Processing too, and its **Tools → Color Selector**.
-Type each color's three numbers into the Color Selector, so the screen shows
-you what that color looked like last quarter.
-
-Upload, put the diffuser over the ring, and compare.
+Upload, put the diffuser over the ring, and compare with the same numbers in
+Processing's **Tools → Color Selector**.
 
 > **Check.**  Yellow looks about right.  Brown looks like a dim orange.  Grey
-> looks like a dim white.  Pixel `4` is dark.  It looks off.
+> looks like a dim white.  Pixel `4` looks off.
 
-<!-- BOARD:  check every pixel's look on a real Classic, under a diffuser.  Pixel 4 being off is certain from the library's code (section 2.2);  the others are predictions. -->
+<!-- BOARD:  check every pixel's look on a real Classic, under a diffuser.  Pixel 4 being off is certain from the library's code (section 2.3);  the others are predictions. -->
 
 > **Photo:**  Five of Processing's colors on the ring, under paper.
 >
 > ![](screenshots/ch02_SideBySide.png)
 <!-- TO TAKE:  ch02_SideBySide.png -->
 
-Two things are going on, and the first is the board.
+There are two reasons.  One is the board, and one is your eyes.
 
-## 2.2  The board turns itself down
+## 2.3  The board turns itself down
 
-`CircuitPlayground.begin()` does one thing you didn't ask for:  it turns every
-pixel way down.  Before a color reaches the pixel, the board shrinks all three
-numbers to less than a tenth of what you wrote.
+`begin()` turns every pixel way down, to less than a tenth of what you wrote.  At
+full brightness the pixels are painful to look at.
 
 | You write | The pixel gets |
 |---|---|
@@ -148,73 +104,49 @@ numbers to less than a tenth of what you wrote.
 | `13` | `1` |
 | `12` or less | `0` |
 
-That's why everything looks dim.  And it's why pixel `4` is dark:  `10` shrinks
-to `0`, and `0, 0, 0` is a pixel that's switched off.
+That's why pixel `4` is dark:  `10` shrinks to `0`.  On a screen, `0, 0, 0` is
+black.  On a pixel, it means no light at all.
 
-On a screen, `color(0, 0, 0)` is black, and black is a color you can paint
-with.  On a pixel, `0, 0, 0` means no light at all.
-
-The board turns itself down on purpose.  At full brightness the pixels are
-painful to look at, and they use a lot more power.
-
-## Step 3 - Turn it up
-
-**Build it.**  Add one line right after `begin()`:
+**Build it.**  Diffuser on.  Add one line right after `begin()`, and Upload:
 
 ```cpp
   CircuitPlayground.begin();
   CircuitPlayground.setBrightness(255);                // all the way up:  use a diffuser
 ```
 
-`setBrightness()` takes one number, from `0` to `255`.  The board started at
-`20`, and `255` is all the way up, so now each pixel gets exactly the numbers you
-wrote.  Keep the diffuser on, and Upload.
+`setBrightness()` takes a number from `0` to `255`.  At `255`, each pixel gets
+exactly the numbers you wrote.
 
 > **Check.**  Everything is much brighter, and pixel `4` is lit:  a faint grey
 > glow.
 
 <!-- BOARD:  check on a real Classic.  That pixel 4 lights is certain from the code;  how it looks is a prediction. -->
 
-> **Watch out.**  `setBrightness()` goes right after `begin()`, before any
-> `setPixelColor()`.  Put it at the bottom of `setup()`, and the board shrinks
-> your colors first and turns them up afterward.  Pixel `4` was already shrunk
-> to `0` by then, and turning up `0` still gives `0`.
+> **Watch out.**  `setBrightness()` goes before any `setPixelColor()`.  At the
+> bottom of `setup()`, it's too late:  pixel `4` was already shrunk to `0`, and
+> turning up `0` still gives `0`.
 
----
+## 2.4  Brown needs a neighbor
 
-# Part Two - Why brown disappears
+The numbers reach the pixel whole now, and brown still looks orange.  This part is
+your eyes.
 
-The numbers reach the pixel whole now.  So why does brown still look orange?
+Brown is dark orange.  It looks brown when something brighter sits right next to
+it.  A screen always has something brighter nearby.  A pixel glowing by itself has
+no neighbor, so you see what's really there:  orange light, not very much of it.
+Grey works the same way.  It's dim white, next to something brighter.
 
-## 2.3  Brown needs a neighbor
+The video from class is *Brown; color is weird*, from Technology Connections.
 
-Your teacher has part of a video for this:  *Brown; color is weird*, from a
-channel called Technology Connections.
-
-Here's the idea.  Brown is dark orange.  It looks brown when something brighter
-sits right next to it.  On a screen there's always something brighter nearby,
-the rest of the window, so your eye calls it brown.  A pixel glowing by itself
-under a sheet of paper has no brighter neighbor.  So your eye sees what's really
-there:  orange light, not very much of it.
-
-Grey works the same way.  Grey is dim white, with something brighter beside it.
-
-## Step 4 - Give brown a neighbor
-
-**Build it.**  Change pixel `1` from yellow to full white, `255, 255, 255`.  It
-sits right next to the brown on pixel `2`.  Upload, and look at the brown.
-
-Does it look any browner with a bright neighbor?  Compare your board with the
-person next to you.  Then try changing pixel `1` to a bright orange,
-`255, 150, 0`, and look again.
+**Build it.**  Change pixel `1`, right next to the brown, to full white:
+`255, 255, 255`.  Upload.  Does the brown look any browner?  Compare with the
+person next to you.
 
 <!-- BOARD:  try this on a real Classic.  The chapter makes no prediction, on purpose:  what students see under different diffusers is part of the exploration. -->
 
-## 2.4  Brightness isn't even
+## 2.5  Brightness isn't even
 
-There's one more weird thing, and it's about your eyes.
-
-**Build it.**  Light four more pixels, all red, at four different brightnesses:
+**Build it.**  Light four more pixels, all red:
 
 ```cpp
   CircuitPlayground.setPixelColor(5, 255, 0, 0);
@@ -223,55 +155,47 @@ There's one more weird thing, and it's about your eyes.
   CircuitPlayground.setPixelColor(8, 32, 0, 0);
 ```
 
-`128` is half of `255`, so pixel `6` should look half as bright as pixel `5`.
-Upload, and see if it does.
+`128` is half of `255`.  Does pixel `6` look half as bright as pixel `5`?
 
-> **Check.**  Pixel `6` looks nearly as bright as pixel `5`.  You have to get
-> all the way down to `32` before a pixel looks dim.
+> **Check.**  Pixel `6` looks nearly as bright as pixel `5`.
 
 <!-- BOARD:  check on a real Classic, under a diffuser. -->
 
-The pixel really is putting out half the light at `128`.  Your eyes aren't
-measuring tools, though.  They're very good at telling dim lights apart, and
-much worse at telling bright ones apart, so the top half of the numbers all look
-pretty bright.  Tomorrow you'll meet a method that fixes this.
+The pixel really is putting out half the light.  Your eyes are good at telling dim
+lights apart, and bad at telling bright ones apart, so the top half of the numbers
+all look pretty bright.
 
-## Your turn
+## 2.6  Match your own color
 
-**Your turn.**  Pick your favorite color from last quarter, the one you gave your
-character.  Put it on a pixel, and then change its three numbers until the pixel
-looks like your color on the screen.  Write down which numbers it took.  They're
-probably not the ones you started with.
+**Your turn.**  Take the color you gave your character last quarter.  Put it on a
+pixel, and change its three numbers until it looks like the one on your screen.
+Write down which numbers it took.
 
-**Optional:**  light all ten pixels, a rainbow around the ring.  That's ten
-`setPixelColor()` lines, one per pixel.
+**Optional:**  light all ten pixels, a rainbow around the ring.
 
 Hand in your sketch, and a video of your ring with the diffuser on.
 
 ---
 
-# Part Three - The board can see
+# Day 2 - The board can see
 
-Last meeting you found out that a color on the board depends on more than
-its three numbers.  Today the board reads a color from the world and turns it into three
-numbers.
-
-## 2.5  The light sensor
+## 2.7  How the light sensor sees color
 
 Find the eye printed on your board.  That's the **light sensor**.  A **sensor**
-is a part that measures something about the world and turns it into a number.
-The light sensor measures one thing:  how much light reaches it.
+measures something about the world and turns it into a number.  This one measures
+*how much* light reaches it, so a bright red and a bright green look the same to
+it.
 
-That's a problem for seeing color.  To a sensor that measures only *how much*,
-a bright red and a bright green look the same.  So the board plays a trick.
-Pixel `1` sits right next to the eye.  The board turns pixel `1` full red and
-measures how much light bounces back off whatever you're holding up.  Then it
-does the same with green, and then blue.  A red thing bounces back lots of red
-light and not much green or blue, and that's how the board knows it's red.
+The board gets around that with a trick.  Pixel `1` sits right beside the eye.  The
+board flashes it red, and measures how much light bounces back off whatever you're
+holding up.  Then it does the same with green, and then blue.  A red thing bounces
+back lots of red, and not much green or blue.
 
-Make a new sketch, and save it as `ColorSensor`.
+Three flashes, three numbers.
 
-**Build it.**  Type this in.
+## 2.8  Read a color, and copy it
+
+**Build it.**  Make a new sketch, save it as `ColorSensor`, and type this in.
 
 ```cpp
 // Lesson 2, Day 2 - The Board Can See
@@ -291,24 +215,12 @@ void loop() {
 }
 ```
 
-Read it before you upload.
-
-`clearPixels()` turns all ten pixels off.  That way, the only light the sensor
-sees is the light it makes itself.
-
-> **Aside:  `uint8_t`**
->
-> `uint8_t red, green, blue;` makes three variables at once, named `red`,
-> `green`, and `blue`.  `uint8_t` is their type:  a whole number from `0` to
-> `255`, exactly the size of one color number.  Copy it exactly.
-
-`senseColor(red, green, blue)` works backward from what you're used to.
-Usually you hand a method some numbers.  Here you hand it three empty boxes, and
-it fills them in with what it sees.
-
-`setPixelColor(6, red, green, blue)` lights pixel `6` with the three numbers the
-sensor found.  Pixel `6` is straight across the ring from the eye, as far from
-the sensor as a pixel can get.
+| The code | What it does |
+|---|---|
+| `clearPixels()` | turns all ten off, so the sensor sees only its own light |
+| `uint8_t red, green, blue;` | makes three boxes.  `uint8_t` means a whole number from `0` to `255`, the size of one color.  Copy it exactly. |
+| `senseColor(red, green, blue)` | looks, and fills in the three boxes |
+| `setPixelColor(6, red, green, blue)` | shows the color on the far side of the ring |
 
 > **Watch out.**  Type `int` in place of `uint8_t`, and Verify stops with a long
 > message that starts:
@@ -317,74 +229,41 @@ the sensor as a pixel can get.
 > error: cannot bind non-const lvalue reference of type 'uint8_t&'
 > ```
 >
-> All it means is *these boxes are the wrong type.*  `senseColor()` only takes
-> `uint8_t` boxes.
+> All it means is *these boxes are the wrong type.*
 
-Take the diffuser off the side of the ring with the eye, and Upload.
+Take the diffuser off the side with the eye, and Upload.
 
-> **Check.**  Once a second, pixel `1` flashes red, green, and blue, very
-> fast.  Then pixel `6` lights up in a color.
+> **Check.**  Once a second, pixel `1` flashes red, green, and blue, very fast.
+> Then pixel `6` lights up in a color.
 
 <!-- BOARD:  check on a real Classic.  The three flashes are certain from the library's code (a tenth of a second each);  what pixel 6 shows is a prediction. -->
 
-You're watching the trick happen.  Those three flashes are the board asking,
-*how much red comes back?  how much green?  how much blue?*
+**Build it.**  Hold something red against the eye, almost touching it.  Then try
+green, and blue.
 
-## Step 5 - Hold something up
-
-**Build it.**  Hold something red right up against the eye, almost touching it.
-A sticky note, a marker cap, a shirt sleeve.  Watch pixel `6`.
-
-> **Check.**  Pixel `6` turns reddish.  It looks pale, though, more pink than
-> red.
+> **Check.**  Pixel `6` copies the color.  It looks pale, though:  red comes out
+> more pink than red.
 
 <!-- BOARD:  check on a real Classic. -->
 
-Try something green, and something blue.  Then hold your red thing a few inches
-away from the eye, and see what happens.
+## 2.9  Washed out
 
----
+That pale look is called **washed out**.  It's the color with white mixed in.
 
-# Part Four - Washed out
+The white comes from light that never touched your red thing:  the room's light,
+and light from pixel `1` that goes sideways, straight into the eye.  It adds to
+red, green, and blue all at once, and all three together make white.
 
-The copy on pixel `6` looks paler than the real thing:  *washed out*.  The
-board's own trick explains it.
-
-## 2.6  Extra light
-
-The sensor measures all the light that reaches it, and some of that light never
-touched your red thing:
-
-- The room's light.  The lights overhead and the window shine on the sensor the
-  whole time.
-- Light from pixel `1` that goes straight into the eye, sideways, without
-  bouncing off anything.
-
-That extra light gets added to all three readings, red, green, and blue alike.
-Adding the same amount to all three pushes any color toward white.  That's
-what *washed out* is:  a color with white mixed in.
-
-You saw the opposite last meeting.  On a pixel, white is red, green, and blue
-all the way up.  So a little white in everything makes every color paler.
-
-## Step 6 - Turn the room down
-
-Make a guess first:  in a darker spot, will the copy look more washed out, or
-less?
-
-**Build it.**  Hold your red thing against the eye again.  Then cup your other
-hand around both of them, to block out the room's light.  Watch pixel `6`.
+**Build it.**  Make a guess first:  in a darker spot, will the copy look more
+washed out, or less?  Then hold up your red thing again, and cup your other hand
+around it to block the room's light.
 
 <!-- BOARD:  try this on a real Classic.  The chapter explains the mechanism and makes no prediction about how much it helps. -->
 
-Less room light means less extra light in all three readings.  Whatever change
-you see is the room's share of the washing out.
+## 2.10  Even out the brightness
 
-## Step 7 - Even out the brightness
-
-Remember 2.4:  your eyes see `128` as nearly as bright as `255`.  The library
-has a method that fixes that, called `gamma8()`.  It takes one color number and
-hands back a new one, turned down to match the way your eyes see.
+Remember 2.5:  your eyes see `128` as nearly as bright as `255`.  `gamma8()` takes
+one color number and hands back a new one, turned down to match your eyes.
 
 | You give `gamma8()` | It hands back |
 |---|---|
@@ -393,8 +272,6 @@ hands back a new one, turned down to match the way your eyes see.
 | `128` | `42` |
 | `64` | `7` |
 | `32` | `1` |
-
-`255` comes back as `255`, and everything below it comes down hard.
 
 **Build it.**  Add three lines, between `senseColor()` and `setPixelColor()`:
 
@@ -406,67 +283,43 @@ hands back a new one, turned down to match the way your eyes see.
   CircuitPlayground.setPixelColor(6, red, green, blue);   // show it across the ring
 ```
 
-`red = CircuitPlayground.gamma8(red);` reads the number in the `red` box, turns
-it down, and puts the new number back in the same box.
-
-Upload, and hold up your red thing again.
+Each line takes the number out of a box, turns it down, and puts it back in the
+same box.  Upload, and hold up your red thing again.
 
 > **Check.**  The copy looks darker and stronger:  more red, less pink.
 
 <!-- BOARD:  check on a real Classic. -->
 
-The extra white came in as a medium amount of light in every reading, and
-`gamma8()` turns medium amounts down the most.
+## 2.11  What does it see well?
 
-## Your turn
+**Your turn.**  Try at least five things:  something bright, something dark,
+something shiny, something white, and something black.  Which ones does pixel `6`
+copy best?  Which ones does it get wrong, and what does it show?
 
-**Your turn.**  Find out what your board sees well, and what it can't see.  Try
-at least five things:  something bright, something dark, something shiny,
-something white, and something black.  Which ones does pixel `6` copy best?
-Which ones does it get wrong, and what does it show?
+**Optional:**  show the sensed color on all ten pixels, with ten
+`setPixelColor()` lines.
 
-**Optional:**  show the sensed color on all ten pixels.  That's ten
-`setPixelColor()` lines.  Pixel `1` can be one of them, because `clearPixels()`
-turns everything off again before the next reading.
-
-## 2.7  Hand it in
-
-Hand in your `ColorSensor` sketch, and a video of three things held up to the
-eye, with pixel `6` copying each one.  Say what each thing is as you hold it
-up.
+Hand in your `ColorSensor` sketch, and a video of three things held up to the eye.
+Say what each one is as you hold it up.
 
 ---
 
 ## Chapter summary
 
-You started with the same three numbers you used all last quarter.  You end
-knowing why they look different on a pixel, with a board that reads a color off
-the world and copies it.
-
-| You built | It's an example of |
-|---|---|
-| `setPixelColor(0, 255, 80, 80)` in `setup()` | a pixel keeps its color until you change it |
-| Processing's colors, side by side | the board turning itself down, and `0, 0, 0` as no light |
-| `setBrightness(255)` | turning the board back up, before any colors |
-| brown with a bright neighbor | color depends on what's around it |
-| `255`, `128`, `64`, `32` in a row | your eyes see brightness unevenly |
-| `senseColor(red, green, blue)` | a **sensor**:  three flashes, three measurements |
-| `uint8_t red, green, blue;` | three boxes, sized for one color number each |
-| the copy on pixel `6` | extra light washing a color out toward white |
-| `gamma8()` | turning the middle numbers down to match your eyes |
+A pixel is red, green, and blue light, and what you see depends on the board, your
+eyes, and what's next to it.  The light sensor only measures how much light, so
+the board flashes three colors to work out one.
 
 ### New syntax in this chapter
 
 | Syntax | Where you met it |
 |---|---|
 | `CircuitPlayground.setPixelColor(pixel, r, g, b)` | 2.1 |
-| pixels numbered from `0` | 2.1 |
-| `CircuitPlayground.setBrightness(0 to 255)` | Step 3 |
-| `CircuitPlayground.clearPixels()` | 2.5 |
-| `uint8_t`, and three variables in one line | 2.5 |
-| `CircuitPlayground.senseColor(red, green, blue)` | 2.5 |
-| `CircuitPlayground.gamma8(number)` | Step 7 |
-| `red = ...(red)`, a box getting a new number | Step 7 |
+| `CircuitPlayground.setBrightness(0 to 255)` | 2.3 |
+| `CircuitPlayground.clearPixels()` | 2.8 |
+| `uint8_t`, and three variables in one line | 2.8 |
+| `CircuitPlayground.senseColor(red, green, blue)` | 2.8 |
+| `CircuitPlayground.gamma8(number)` | 2.10 |
 
 ### Vocabulary
 
@@ -474,32 +327,27 @@ the world and copies it.
 (opening)
 
 **light sensor** -- the part printed with an eye.  It measures how much light
-reaches it.  (2.5)
+reaches it.  (2.7)
 
 **NeoPixel** -- one of the ten color lights in the ring:  a red, a green, and a
 blue light packed together.  (2.1)
 
 **sensor** -- a part that measures something about the world and turns it into
-a number.  (2.5)
+a number.  (2.7)
 
 **washed out** -- a color with white mixed in, so it looks paler than it should.
-(2.6)
+(2.9)
 
 ### Check your understanding
 
-1. You set a pixel to `100, 0, 0` right after `begin()`.  What number does the
-   pixel get, and why?
+1. On a screen, `0, 0, 0` is black.  What is it on a pixel?
 2. Why does `setBrightness()` have to come before the colors?
-3. On a screen, `0, 0, 0` is black.  What is it on a pixel?
-4. Why does brown look orange on a pixel by itself?
-5. The light sensor only measures how much light reaches it.  How does the board
-   tell red from green with it?
-6. Name two places the extra light comes from that washes out the copy.
-7. `gamma8(128)` hands back `42`.  Why is that a better number for a pixel than
-   `128`?
+3. Why does brown look orange on a pixel by itself?
+4. The light sensor only measures how much light.  How does the board tell red
+   from green with it?
+5. Name two places the extra light comes from that washes out the copy.
 
 ## What's next
 
-So far the board does what your sketch says, the same way every time.  In
-Chapter 3 you get a say while it runs:  two buttons and a switch, and a speaker
-to make some noise when you press them.
+So far the board does the same thing every time.  In Chapter 3 you get a say while
+it runs:  two buttons and a switch, and a speaker to make some noise.

@@ -55,6 +55,11 @@ that compiles and uploads on it is proof the native tools work.  The test:
 `tools/verify.sh build`, then `upload` to a real Classic, then `serial`, all
 with Rosetta absent.
 
+**Apple's own dates, checked 2026-12-31.**  Rosetta works through macOS 27.  In
+macOS 28 it's left only for some older games
+(<https://support.apple.com/en-us/102527>).  So a student laptop on macOS 28 can't
+build a Classic sketch without the native tools below.
+
 ### Way 2, done on Jason's Mac, 2026-12-11
 
 `tools/native_toolchain.sh` does all of it, and can be run again safely.  What it
@@ -117,7 +122,7 @@ the second quarter of the 2027-28 school year at the latest.
 | How many meetings? | Eleven 55-minute periods, the standard for a semester of Lower School STEM (Jason, 9.1) |
 | The board | **Circuit Playground Classic** (Jason, 2026-12-11).  Board setting:  **Adafruit Circuit Playground**, `adafruit:avr:circuitplay32u4cat` |
 | The kit | **Just the board**, plus paper, tissue paper, or gauzy material to diffuse the pixels.  Each student has their own board, and it goes home with them (Jason, 2026-12-11) |
-| The computers | Each student's own 1:1 Mac laptop, managed with Jamf |
+| The computers | Each student's own 1:1 Mac laptop, a MacBook Neo (Jason, 2026-12-31), managed with Jamf.  Two USB-C ports on the left:  the back one, by the hinge, is USB 3 and runs a display;  the front one is USB 2.  Both charge and both carry data (<https://support.apple.com/en-us/109523>) |
 | The software | Arduino IDE 2.x and Adafruit's `Adafruit_CircuitPlayground` library, as it is:  no helper library of our own (Jason, 9.5).  Students' 1:1 laptops get Rosetta from Jamf, which the Classic's compiler needs, until section 1 is done |
 | The bar for a core lesson | What *every* sixth grader can be expected to do.  Anything past that is a bonus lesson |
 | The hand-in | **The code, and a video of the board doing something** (Jason, 2026-12-11).  Section 8 |
@@ -129,6 +134,29 @@ Jason, 2026-12-11:  start with just the board, play with the LEDs and sensors
 on it, play with sound, and bring in the capacitive touch pads as inputs toward
 the end.  Nothing gets wired to the board in the core lessons, so every lesson
 works the same at home as in class.
+
+### How it's taught
+
+Jason, 2026-12-30:  *"think about this book as a significantly more direct
+teaching than the Processing-Sprite book,"* with *"more guidance for order and
+topics for the teacher to talk about in each lesson."*
+
+- **The teacher leads.**  Each meeting is three to five short talks in a set
+  order.  Each talk explains one idea, and then the whole class does it
+  together.  Work time comes after.
+- **The teacher's order is written down.**  `lessons/teaching_order.md` has it
+  for the whole quarter, and each lesson's plan, in `lessons/lesson_0N_*/`, has
+  it in full:  the minutes, the idea behind each section, what to be ready for,
+  and what to cut when time runs short.
+- **Predict, run, explain.**  Students still make a guess first.  Then the
+  teacher gives the answer in the same talk.  This replaces the Processing
+  book's habit of setting up a discovery and leaving it.
+- **The lesson plan comes first,** and the chapter follows its order, section for
+  section.  Talk 1.4 teaches section 1.4.
+- **Two books.**  A student version and a teacher version (Jason, 2026-12-30),
+  built from the same files.  The plan is `lessons/chapters/EDITIONS_PLAN.md`.
+- **Several paths in every lesson,** for a wide range of ability and maturity.
+  Everyone gets the one big idea, and then students choose where to take it.
 
 ### What carries over from Processing
 
@@ -359,10 +387,11 @@ over with a few changes.
 | Piece | Where | Its Processing twin |
 |---|---|---|
 | This plan | `COURSE_PLAN.md` | `lessons/chapters/BOOK_PLAN.md` |
+| The teacher's order of topics, all six lessons | `lessons/teaching_order.md` | none |
 | Lesson plans | `lessons/lesson_0N_*/` | the same |
 | Starter and finished sketches | `examples/Lesson0N_*/Lesson0N_*.ino` | `examples/Lessons/` |
 | Canvas pages | `lessons/canvas_import/` | the same, and `build_canvas_html.ps1` should work nearly as is |
-| Sparky prompts | `lessons/flint/` | the same, with new rules about the board (section 7) |
+| Sparky prompts | `lessons/flint/` | the same files, with a smaller job and rules of its own (section 7) |
 | The book | `lessons/chapters/` | the same |
 | Compile, upload, read the Serial Monitor | `tools/verify.sh` | `lessons/chapters/tools/verify.sh` |
 
@@ -405,8 +434,42 @@ button, and it plays the doorbell").
 
 ## 7.  What changes for Sparky
 
-The first quarter's Sparky rules (`../Processing-Sprite/lessons/flint/src/sparky_rules.md`)
-carry over.  New things a Sparky has to handle, all for the Classic:
+**Sparky is an adjunct to class, and not the class itself** (Jason, 2026-12-31).  *"Sparky
+should help guide students and encourage them to try new ideas, but not replace the
+inclass work."*  This course is the next step in Jason's work on AI in the
+classroom, and it's the reason for the more direct teaching.
+
+So this course has its own rules, `lessons/flint/src/sparky_rules.md`, in place of the
+first quarter's.  What changed:
+
+| | Processing | Here |
+|---|---|---|
+| When students use it | from the start of the lesson | after the talks, on a path, or at home |
+| Its first move | help with what's asked | ask what they're making, and what they've tried |
+| Code | blanks first, and the whole thing when asked again | one to three lines at a time;  finished only after they've run something |
+| A whole sketch | for a student who missed class, or asks for it | the starter code, always, on the first ask.  A student's own lost code, when they can say what it did.  Otherwise no |
+| "I don't know what to do" | gives the steps | one sentence of the book at a time, and then the teacher |
+| The **Ask Sparky** box | near the start of the chapter | at the end of *Pick a path* |
+
+What carries over:  say "I'm not sure" when it isn't, only call something a bug when it
+can quote the line, use only words the class knows, change approach after two tries, and
+always offer a next step in place of a flat no.
+
+**Starter code and lost code** (Jason, 2026-12-31):  *"A student may always request the
+entirety of Starter Code.  And they should be able to get back code that they have
+already demonstrated writing themselves (that may not be possible for Sparky to
+distinguish though, and that is the frustrating part)."*  Sparky can see only its own
+conversation, so its test is the course's test:  can the student say what the code
+does?  When it can't tell, it trusts the student.
+
+**A section without Sparky** runs alongside this one again this quarter.  Its teacher uses
+his own materials for now, so there's no separate version of this book to build.  If
+that changes, Sparky is in one box in each chapter, and in the teacher's part.
+
+Lesson 1's prompt is written and hasn't been tried in Flint.  `lessons/flint/build_helpers.ps1`
+puts the rules into each lesson's prompt, in `lessons/flint/helpers/`.
+
+What a Sparky has to know about the Classic:
 
 - The board isn't under **Tools → Port**.  Usually the cable:  some USB cables
   carry power only, and a cable from home is the first suspect.

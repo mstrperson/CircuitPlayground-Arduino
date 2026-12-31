@@ -10,6 +10,7 @@ Start with [`COURSE_PLAN.md`](COURSE_PLAN.md).
 | What | Where |
 |---|---|
 | The plan, and the open questions | [`COURSE_PLAN.md`](COURSE_PLAN.md) |
+| What to teach, in order, for the whole quarter | [`lessons/teaching_order.md`](lessons/teaching_order.md) |
 | Lesson plans | `lessons/lesson_0N_*/` |
 | Starter and finished sketches | [`examples/`](examples/) |
 | Canvas pages | [`lessons/canvas_import/`](lessons/canvas_import/) |

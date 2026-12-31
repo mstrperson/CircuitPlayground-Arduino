@@ -4,6 +4,22 @@ The reasoning behind [`chapter_01_hello_board.md`](../chapter_01_hello_board.md)
 written while drafting it on 2026-12-11, for Jason to mark up.  Section 8 is
 where feedback is most useful.
 
+> **Shortened 2026-12-30.**  Jason:  the chapters should be shorter and follow the
+> teacher's talks.  Each section now has the same number as its talk in
+> [`lesson_01_hello_board.md`](../../lesson_01_hello_board/lesson_01_hello_board.md).  The section and Step
+> numbers below are the first draft's.  On 2026-12-31 the errors on purpose and the
+> missing second `delay()` became paths in 1.6.  Where they went:
+>
+> | First draft | Now |
+> |---|---|
+> | 1.1, 1.2 | 1.1 |
+> | 1.3, 1.6 | 1.2 |
+> | 1.4, 1.5, Step 1 | 1.3, with the three errors as a table;  making them on purpose is a path in 1.6 |
+> | Step 2 | 1.4 |
+> | Steps 3, 4 | 1.5;  the `2000` blink is cut, and the missing second `delay()` is a path in 1.6 |
+> | Step 5 | 1.6 |
+> | 1.7 | 1.7 |
+
 ---
 
 ## 1.  Sources read
