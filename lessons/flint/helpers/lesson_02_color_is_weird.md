@@ -192,7 +192,7 @@ something that isn't here, say you're not sure and send them to their teacher.
 |---|---|
 | starting | `begin()` |
 | lights | `redLED(true)`, `setPixelColor(pixel, r, g, b)`, `clearPixels()`, `setBrightness(0 to 255)`, `gamma8(number)` |
-| color sensing | `senseColor(red, green, blue)`, with three `uint8_t` variables |
+| color sensing | `senseColor(red, green, blue)`, with three `byte` variables |
 | buttons | `leftButton()`, `rightButton()`, `slideSwitch()` |
 | sound | `playTone(frequency, milliseconds)` |
 | sensors | `lightSensor()`, `temperatureF()`, `soundSensor()`, `motionX()`, `motionY()`, `motionZ()` |
@@ -292,7 +292,7 @@ void setup() {
 
 void loop() {
   CircuitPlayground.clearPixels();                   // all ten pixels off
-  uint8_t red, green, blue;                          // three empty boxes
+  byte red, green, blue;                             // three empty boxes
   CircuitPlayground.senseColor(red, green, blue);    // look, and fill them in
   red = CircuitPlayground.gamma8(red);               // even out the brightness
   green = CircuitPlayground.gamma8(green);
@@ -375,8 +375,9 @@ never goes off,* ask what they're holding, how close it is, and what pixel `6` s
 - **The lights all blur together, or it's too bright to look at:**  more paper or tissue.
   Never tell a student to look at bare lights at full brightness.
 - **`cannot bind non-const lvalue reference of type 'uint8_t&'`:**  the three boxes say
-  `int`.  They have to say `uint8_t`.
-- **`'uint8_t' does not name a type`, or `was not declared`:**  a spelling slip.  Have
+  `int`.  They have to say `byte`.  If they ask, `uint8_t` is C++'s own name for a
+  `byte`.
+- **`'Byte' was not declared in this scope`:**  it's `byte`, with a small `b`.  Have
   them check it letter by letter against 2.8.
 - **`'hop' was not declared in this scope`:**  the function is missing or spelled another
   way.

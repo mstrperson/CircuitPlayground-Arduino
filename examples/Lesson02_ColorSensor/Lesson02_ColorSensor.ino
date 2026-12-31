@@ -8,7 +8,7 @@ void setup() {
 
 void loop() {
   CircuitPlayground.clearPixels();                   // all ten pixels off
-  uint8_t red, green, blue;                          // three empty boxes
+  byte red, green, blue;                             // three empty boxes
   CircuitPlayground.senseColor(red, green, blue);    // look, and fill them in
   red = CircuitPlayground.gamma8(red);               // even out the brightness
   green = CircuitPlayground.gamma8(green);

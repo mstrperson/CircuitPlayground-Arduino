@@ -304,11 +304,11 @@ Bonus A (question 9.8).
 
 **Day 2 needs two decisions.**
 
-- `uint8_t`.  `senseColor()` only accepts variables of type `uint8_t`, which
-  students have never seen.  With `int`, the build stops on an error no sixth
-  grader can read (`lessons/last_year/README.md`).  The lesson has to give the
-  line exactly and say why in one sentence:  *"a number from 0 to 255, the
-  size of one color."*
+- **`byte`, in place of `uint8_t`** (Jason, 2026-12-31).  `senseColor()` only accepts
+  variables of type `uint8_t`, which is no word to put in front of a sixth grader.
+  Arduino's own `byte` is the same type (`typedef uint8_t byte;` in `Arduino.h`), builds
+  the identical program, and was run on a real Classic.  `int` still stops on an error
+  that says `uint8_t`, so the Watch out explains the word once.
 - **By hand or by code?**  Reproducing the color can mean the code copies it
   (`setPixelColor(6, red, green, blue)`), or the student reads the numbers and
   then tunes a pixel by hand until it matches the real object.  The second is

@@ -32,7 +32,7 @@ perl -pe 's/(  CircuitPlayground.setPixelColor\(4, 10, 10, 10\);.*\n)/$1  Circui
 
 # Day 2
 grep -v gamma8 "$D2" | state Sensor;                                                             expect Sensor ""
-sed 's/uint8_t red, green, blue;/int red, green, blue;/' "$D2" | state IntBoxes;                 expect IntBoxes "error: cannot bind non-const lvalue reference of type 'uint8_t&'"
+sed 's/byte red, green, blue;/int red, green, blue;/' "$D2" | state IntBoxes;                 expect IntBoxes "error: cannot bind non-const lvalue reference of type 'uint8_t&'"
 state Gamma < "$D2";                                                                             expect Gamma ""
 
 # The paths, 2.6

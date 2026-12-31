@@ -187,7 +187,7 @@ something that isn't here, say you're not sure and send them to their teacher.
 |---|---|
 | starting | `begin()` |
 | lights | `redLED(true)`, `setPixelColor(pixel, r, g, b)`, `clearPixels()`, `setBrightness(0 to 255)`, `gamma8(number)` |
-| color sensing | `senseColor(red, green, blue)`, with three `uint8_t` variables |
+| color sensing | `senseColor(red, green, blue)`, with three `byte` variables |
 | buttons | `leftButton()`, `rightButton()`, `slideSwitch()` |
 | sound | `playTone(frequency, milliseconds)` |
 | sensors | `lightSensor()`, `temperatureF()`, `soundSensor()`, `motionX()`, `motionY()`, `motionZ()` |

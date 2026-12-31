@@ -137,7 +137,8 @@ The pale blue is the pixel's doing.  Equal amounts of red, green, and blue make 
 on your screen.  A pixel's three lights aren't balanced the way a screen's are, so
 the same three numbers lean toward blue.
 
-The video from class is *Brown; color is weird*, from Technology Connections.
+The video from class is [*Brown; color is weird*](https://www.youtube.com/watch?v=wh4aWZRtTwU), from
+Technology Connections.
 
 **Build it.**  Change pixel `1`, right next to the brown, to full white:
 `255, 255, 255`.  Upload.  Does the brown look any browner?  Compare with the
@@ -312,7 +313,7 @@ void setup() {
 
 void loop() {
   CircuitPlayground.clearPixels();                   // all ten pixels off
-  uint8_t red, green, blue;                          // three empty boxes
+  byte red, green, blue;                             // three empty boxes
   CircuitPlayground.senseColor(red, green, blue);    // look, and fill them in
   CircuitPlayground.setPixelColor(6, red, green, blue);   // show it across the ring
   delay(1000);                                       // keep it lit for a second
@@ -322,18 +323,19 @@ void loop() {
 | The code | What it does |
 |---|---|
 | `clearPixels()` | turns all ten off, so the sensor sees only its own light |
-| `uint8_t red, green, blue;` | makes three boxes.  `uint8_t` means a whole number from `0` to `255`, the size of one color.  Copy it exactly. |
+| `byte red, green, blue;` | makes three boxes.  A `byte` is a whole number from `0` to `255`, the size of one color number. |
 | `senseColor(red, green, blue)` | looks, and fills in the three boxes |
 | `setPixelColor(6, red, green, blue)` | shows the color on the far side of the ring |
 
-> **Watch out.**  Type `int` in place of `uint8_t`, and Verify stops with a long
+> **Watch out.**  Type `int` in place of `byte`, and Verify stops with a long
 > message that starts:
 >
 > ```
 > error: cannot bind non-const lvalue reference of type 'uint8_t&'
 > ```
 >
-> All it means is *these boxes are the wrong type.*
+> All it means is *these boxes are the wrong type.*  `uint8_t` is C++'s own name for a
+> `byte`.
 
 Take the diffuser off the side with the eye, and Upload.
 
@@ -492,7 +494,7 @@ The last five minutes of class are for turning in your work.
 
 | Level | What it looks like |
 |---|---|
-| **Getting Started** | Pixel `6` isn't showing a color yet.  **Next step:**  press Verify, and check that your three boxes say `uint8_t`. |
+| **Getting Started** | Pixel `6` isn't showing a color yet.  **Next step:**  press Verify, and check that your three boxes say `byte`. |
 | **Got It Working** | Pixel `6` lights up in a color when I hold something against the eye. |
 | **Made It Mine** ⭐ | …and I did what the star on my path says.  This is the goal for everyone. |
 | **Went Beyond** | …and I took it somewhere the lesson didn't ask for. |
@@ -513,11 +515,13 @@ the board flashes three colors to work out one.
 | `CircuitPlayground.setBrightness(0 to 255)` | 2.3 |
 | a function with a box to fill, `void hop(int pixel)` | 2.6 |
 | `CircuitPlayground.clearPixels()` | 2.8 |
-| `uint8_t`, and three variables in one line | 2.8 |
+| `byte`, and three variables in one line | 2.8 |
 | `CircuitPlayground.senseColor(red, green, blue)` | 2.8 |
 | `CircuitPlayground.gamma8(number)` | 2.10 |
 
 ### Vocabulary
+
+**byte** -- a whole number from `0` to `255`, the size of one color number.  (2.8)
 
 **diffuser** -- paper or cloth over a light that spreads it into a soft glow.
 (opening)

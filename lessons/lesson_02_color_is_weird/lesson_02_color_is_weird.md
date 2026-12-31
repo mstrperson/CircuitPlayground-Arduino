@@ -28,7 +28,7 @@ because they already know what `150, 75, 0` is supposed to look like.
 **Have ready.**  Something to put over every ring.  Several layers of tissue work
 best, because the lights stay separate even at full brightness.  A sheet of printer
 paper works too, though the bright ones run together.  Have Processing open on the
-projector with **Tools → Color Selector** showing, and the *Brown; color is weird*
+projector with **Tools → Color Selector** showing, and the [*Brown; color is weird*](https://www.youtube.com/watch?v=wh4aWZRtTwU)
 video cued up.  You'll show three parts of it, about six minutes in all.  The times are
 in 2.4.
 
@@ -131,14 +131,14 @@ part is the eye.  Brown is dark orange with brighter colors around it, and a pix
 a dark board has no picture around it.  Show the video here, while they're still
 looking at the orange.
 
-**Show three parts of the video.**  They're marked as chapters on YouTube, so you can
-click from one to the next.
+**Show three parts of the video.**  Each start time is a link that opens the
+video at that spot.
 
 | Start | Stop | Chapter |
 |---|---|---|
-| 0:00 | 0:57 | The introduction of brown |
-| 3:27 | 5:10 | RGB lighting limitations |
-| 7:21 | 10:43 | Demonstrating context |
+| [0:00](https://www.youtube.com/watch?v=wh4aWZRtTwU) | 0:57 | The introduction of brown |
+| [3:27](https://www.youtube.com/watch?v=wh4aWZRtTwU&t=207s) | 5:10 | RGB lighting limitations |
+| [7:21](https://www.youtube.com/watch?v=wh4aWZRtTwU&t=441s) | 10:43 | Demonstrating context |
 
 That's six of this section's ten minutes.  Save the other four for the white pixel and
 the talk about it.
@@ -247,7 +247,7 @@ color if they'd like to, and have plenty ready for everyone who doesn't.
 
 # Day 2 - The board can see
 
-**What's new for them.**  A sensor, and `uint8_t`.  The rest of the sketch is Day 1's
+**What's new for them.**  A sensor, and `byte`.  The rest of the sketch is Day 1's
 lines with variables in place of numbers.
 
 **Have ready.**  Things to hold up:  sticky notes or construction paper in plain red,
@@ -304,10 +304,11 @@ then from something white.  White is the harder one.  All three come back.
 down in `loop()`, where five lines each do one job:  turn everything off, make three
 empty boxes, look, show what's in the boxes, and wait.
 
-**Be ready for** `uint8_t`.  It's an odd-looking word, and all it means is a number from
-`0` to `255`, the size of one color.  Have them copy it exactly.  A student who types
-`int` gets an error that begins `cannot bind non-const lvalue reference`, and nobody in
-the room should be expected to read it.  It means the boxes are the wrong type.
+**`byte` is the new word.**  It's a number from `0` to `255`, the size of one color
+number, and `senseColor()` only accepts boxes of that size.  A student who types `int`
+out of habit gets an error that begins `cannot bind non-const lvalue reference`, and
+nobody in the room should be expected to read it.  It means the boxes are the wrong
+type.  The `uint8_t` at the end of that message is C++'s own name for a `byte`.
 
 **Be ready for** *why do we turn them all off first?*  A lit pixel shines into the
 sensor too, and gets measured along with everything else.
