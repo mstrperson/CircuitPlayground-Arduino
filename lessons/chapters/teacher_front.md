@@ -1,4 +1,4 @@
-# Teaching This Course
+# Preface - Teaching This Course
 
 *For the teacher.  The student version leaves these pages out.*
 

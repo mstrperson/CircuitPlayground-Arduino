@@ -27,7 +27,7 @@ Fix a chapter once, and both books have the fix.
 | | Student | Teacher |
 |---|---|---|
 | Cover | *Student Version* | *Teacher Version*, in a different color |
-| Teaching this course | no | `teacher_front.md`:  how and why the course is taught this way, and what the labels mean |
+| Preface, *Teaching This Course* | no | once, at the front of the full book, and never attached to a chapter by itself.  `teacher_front.md`:  how and why the course is taught this way, and what the labels mean |
 | Lesson at a glance | no | one page for each meeting:  what students can say by the end, what to do before class, the minutes, and what to cut |
 | The chapter | yes | yes |
 | The talks | no | each one right before the section it teaches |

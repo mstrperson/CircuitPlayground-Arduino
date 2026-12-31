@@ -8,6 +8,8 @@ The two versions of the book (EDITIONS_PLAN.md), any chapters, one Word file eac
 
     pandoc lua lessons/chapters/tools/build_chapter.lua student 01
     pandoc lua lessons/chapters/tools/build_chapter.lua teacher 01
+    pandoc lua lessons/chapters/tools/build_chapter.lua teacher preface
+    pandoc lua lessons/chapters/tools/build_chapter.lua teacher preface 01 02
     osascript lessons/chapters/tools/export_pdf.applescript
 
 This is Processing-Sprite's builder, copied on 2026-12-31.  What's different here
@@ -1343,14 +1345,24 @@ local function compile_edition(edition, keys)
     -- box_filter starts each one on a new page, so a day can be printed alone.
     blocks:extend(doc.blocks)
   end
-  if edition == "teacher" then
-    add((slurp(pandoc.path.join { DRAFTS, "teacher_front.md" })), label)
+  -- The preface is the teacher's, and it's built only when it's named, so the
+  -- full book has it once and a chapter by itself doesn't carry it.
+  local parts, numbers = {}, {}
+  for k, key in ipairs(keys) do
+    if key == "preface" then
+      assert(edition == "teacher", "the preface is only in the teacher version")
+      assert(k == 1, "the preface goes first")
+      add((slurp(pandoc.path.join { DRAFTS, "teacher_front.md" })), label)
+      parts[#parts + 1] = "Preface"
+    else
+      local cfg = assert(CHAPTERS[key], "no chapter " .. key)
+      add(edition == "teacher" and weave(cfg) or slurp(cfg.source), label)
+      numbers[#numbers + 1] = key
+    end
   end
-  for _, key in ipairs(keys) do
-    local cfg = assert(CHAPTERS[key], "no chapter " .. key)
-    add(edition == "teacher" and weave(cfg) or slurp(cfg.source), label)
-  end
-  local name = ("Chapter%s_%s.docx"):format(table.concat(keys, "_"), edition == "teacher" and "Teacher" or "Student")
+  if #numbers > 0 then parts[#parts + 1] = "Chapter" .. table.concat(numbers, "_") end
+  parts[#parts + 1] = edition == "teacher" and "Teacher" or "Student"
+  local name = table.concat(parts, "_") .. ".docx"
   local path = pandoc.path.join { out_dir, name }
   local f = assert(io.open(path, "wb"))
   f:write(finish_docx(pandoc.write(pandoc.Pandoc(blocks), "docx", { reference_doc = reference })))
