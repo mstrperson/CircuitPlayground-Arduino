@@ -115,6 +115,11 @@ their own words.  If they read you the code back, go through it once more.
 the code on the laptop, and Upload sends it to the board.  Students who hold those
 apart will know where to look when something stops.
 
+**Be ready for** the board to show up as *Unconfirmed board*.  The laptop has found
+it and is asking which kind it is.  The board list in the next window also starts out
+empty, and says so, until someone types in the search box.  Do this step together,
+on the projector, before anyone works ahead.
+
 **Be ready for** the first blinks to go up around the room at very different times.
 Let the early ones celebrate.  Then ask them to change one number and guess what
 will happen, which keeps them thinking while everyone else gets there.
@@ -144,8 +149,11 @@ wants to know how it comes out.
 **Be ready for** *it's broken.*  One blink and then darkness looks like a failure.
 Ask what the board was told to do, and let them discover that it did exactly that.
 
-**Be ready for** some students to blink and miss it.  Upload it again, and have them
-watch with a partner.
+**Be ready for** nobody to see the one blink.  The board pulses the same red light
+while a program arrives, and the blink comes right behind it with no dark gap.  What
+the room will see is a glow, and then nothing.  Unplugging the board and plugging it
+back in shows the one blink by itself.  Ask why it blinked again when nobody pressed
+Upload, and you've started 1.5.
 
 **Reaching everyone.**  For a student who needs it concrete:  `setup()` is putting on
 your shoes, and `loop()` is taking steps.  For a student who's ready to go further:
@@ -161,8 +169,10 @@ stays on the board when the cable comes out.  This is short.  Its job is to answ
 the question from the opening.
 
 **Be ready for** a disagreement at `delay(5)`.  Some students will say the light is
-on and dim, and some will say it's blinking too fast to see.  Ask how they could
-find out who's right.
+simply on, and some will say it's blinking too fast to see.  Ask how they could
+find out who's right.  One way is a sketch that leaves the light fully on for two
+seconds and then blinks it at `5` for two seconds.  Side by side like that, the
+blinking light is plainly dimmer.
 
 **Ask** the opening question again:  where is the program?  Let a student who
 answered it differently the first time take it now.
@@ -253,6 +263,6 @@ goal.  A long program they can't explain is the start of a conversation.
 
 ## To check on a real board
 
-Nothing here has been run on a board yet.  Before class, check the board and
-port menus, the `5` blink, the single blink from `setup()`, and the light that
-won't turn off.
+Every sketch printed in the chapter was run on a real Classic, on one Mac.  Nobody has
+tried the phone charger in 1.5.  Before class, try that, and try the board and port
+steps on a student laptop.

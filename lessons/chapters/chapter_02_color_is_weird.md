@@ -53,9 +53,10 @@ void loop() {
 This color is your first blob's, from last quarter.  A pixel keeps its color until
 you give it a new one, so once, in `setup()`, is enough.
 
-> **Check.**  One pixel lights up, a dim pink-red.
+> **Check.**  One pixel lights up pink, just left of the USB plug when the plug
+> points up.
 
-<!-- BOARD:  check on a real Classic, and say which pixel 0 is in the plan. -->
+<!-- BOARD:  checked on a real Classic.  The numbers run counterclockwise from there. -->
 
 **Your turn.**  Change the `0` to `9`, then `1`, then `5`, and Upload each time.
 Work out which way the numbers go around the ring.
@@ -78,15 +79,15 @@ void setup() {
 Upload, put the diffuser over the ring, and compare with the same numbers in
 Processing's **Tools → Color Selector**.
 
-> **Check.**  Yellow looks about right.  Brown looks like a dim orange.  Grey
-> looks like a dim white.  Pixel `4` looks off.
+> **Check.**  Yellow looks about right.  Brown looks orange.  Grey looks pale blue.
+> Pixel `4` looks off.
 
-<!-- BOARD:  check every pixel's look on a real Classic, under a diffuser.  Pixel 4 being off is certain from the library's code (section 2.3);  the others are predictions. -->
+<!-- BOARD:  checked on a real Classic, under one sheet of printer paper.  By eye:  0 plain pink, 2 orange, 3 pale blue.  On camera:  1 yellow, 4 off. -->
 
-> **Photo:**  Five of Processing's colors on the ring, under paper.
+> **Photo:**  Five of Processing's colors, under paper.  Pixel `4` is off.  A camera
+> sees light a little differently from you:  the purple one looks pink in person.
 >
-> ![](screenshots/ch02_SideBySide.png)
-<!-- TO TAKE:  ch02_SideBySide.png -->
+> ![](screenshots/ch02_SideBySide.jpg)
 
 There are two reasons.  One is the board, and one is your eyes.
 
@@ -117,24 +118,29 @@ black.  On a pixel, it means no light at all.
 `setBrightness()` takes a number from `0` to `255`.  At `255`, each pixel gets
 exactly the numbers you wrote.
 
-> **Check.**  Everything is much brighter, and pixel `4` is lit:  a faint grey
-> glow.
+> **Check.**  Everything is much brighter, and pixel `4` is lit:  a faint glow.  Its
+> color is hard to name, because light from pixel `3` spills over it.  If your lights
+> run together, add another sheet of paper.
 
-<!-- BOARD:  check on a real Classic.  That pixel 4 lights is certain from the code;  how it looks is a prediction. -->
+<!-- BOARD:  checked on a real Classic, by eye, under printer paper.  The four bright pixels can be told apart under one sheet, and more sheets separate them better. -->
 
 > **Watch out.**  `setBrightness()` goes before any `setPixelColor()`.  At the
 > bottom of `setup()`, it's too late:  pixel `4` was already shrunk to `0`, and
 > turning up `0` still gives `0`.
 
-## 2.4  Brown needs a neighbor
+## 2.4  Brown needs a picture
 
 The numbers reach the pixel whole now, and brown still looks orange.  This part is
 your eyes.
 
-Brown is dark orange.  It looks brown when something brighter sits right next to
-it.  A screen always has something brighter nearby.  A pixel glowing by itself has
-no neighbor, so you see what's really there:  orange light, not very much of it.
+Brown is dark orange.  It looks brown when there are brighter things all around it.
+A screen always has something brighter nearby.  A pixel glowing by itself has no
+neighbors, so you see what's really there:  orange light, not very much of it.
 Grey works the same way.  It's dim white, next to something brighter.
+
+The pale blue is the pixel's doing.  Equal amounts of red, green, and blue make grey
+on your screen.  A pixel's three lights aren't balanced the way a screen's are, so
+the same three numbers lean toward blue.
 
 The video from class is *Brown; color is weird*, from Technology Connections.
 
@@ -142,7 +148,15 @@ The video from class is *Brown; color is weird*, from Technology Connections.
 `255, 255, 255`.  Upload.  Does the brown look any browner?  Compare with the
 person next to you.
 
-<!-- BOARD:  try this on a real Classic.  The chapter makes no prediction, on purpose:  what students see under different diffusers is part of the exploration. -->
+> **Check.**  It's still orange.
+
+<!-- BOARD:  checked by eye on a real Classic, under paper and under tissue:  orange both times. -->
+
+Your screen is made of pixels too, millions of them, too small to see one at a time.
+They blend into one picture, and the brown is part of that picture, with brighter
+colors touching it on every side.  The ring has ten big lights with dark board
+between them.  Your eyes see ten separate lights, so the brown one never gets to be
+part of a picture.
 
 ## 2.5  Brightness isn't even
 
@@ -159,7 +173,7 @@ person next to you.
 
 > **Check.**  Pixel `6` looks nearly as bright as pixel `5`.
 
-<!-- BOARD:  check on a real Classic, under a diffuser. -->
+<!-- BOARD:  checked by eye on a real Classic, under several layers of tissue. -->
 
 The pixel really is putting out half the light.  Your eyes are good at telling dim
 lights apart, and bad at telling bright ones apart, so the top half of the numbers
@@ -236,7 +250,7 @@ Take the diffuser off the side with the eye, and Upload.
 > **Check.**  Once a second, pixel `1` flashes red, green, and blue, very fast.
 > Then pixel `6` lights up in a color.
 
-<!-- BOARD:  check on a real Classic.  The three flashes are certain from the library's code (a tenth of a second each);  what pixel 6 shows is a prediction. -->
+<!-- BOARD:  checked by eye on a real Classic. -->
 
 **Build it.**  Hold something red against the eye, almost touching it.  Then try
 green, and blue.
@@ -244,7 +258,7 @@ green, and blue.
 > **Check.**  Pixel `6` copies the color.  It looks pale, though:  red comes out
 > more pink than red.
 
-<!-- BOARD:  check on a real Classic. -->
+<!-- BOARD:  red checked on a real Classic, with a shiny red object:  pink.  Blue and teal were tried only with gamma8(). -->
 
 ## 2.9  Washed out
 
@@ -258,7 +272,11 @@ red, green, and blue all at once, and all three together make white.
 washed out, or less?  Then hold up your red thing again, and cup your other hand
 around it to block the room's light.
 
-<!-- BOARD:  try this on a real Classic.  The chapter explains the mechanism and makes no prediction about how much it helps. -->
+> **Check.**  It may still look pink.  Your hand blocks the room's light, and the
+> light from pixel `1` still gets in.  A shiny thing is even harder, because the
+> shine bounces back every color.
+
+<!-- BOARD:  checked by eye on a real Classic with one shiny red object:  pink both times. -->
 
 ## 2.10  Even out the brightness
 
@@ -288,7 +306,7 @@ same box.  Upload, and hold up your red thing again.
 
 > **Check.**  The copy looks darker and stronger:  more red, less pink.
 
-<!-- BOARD:  check on a real Classic. -->
+<!-- BOARD:  checked by eye on a real Classic:  shiny red is distinctly redder, a duller red comes out darker, pale blue copies well, teal is harder. -->
 
 ## 2.11  What does it see well?
 

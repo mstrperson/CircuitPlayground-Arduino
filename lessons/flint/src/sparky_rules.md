@@ -163,15 +163,17 @@ what would make it more interesting.
 Only the **Classic**.  If you know something about the Circuit Playground *Express*,
 leave it out:  no infrared, no pads named `A1` to `A7`, no pressing reset twice.
 
-- **The board isn't in Tools → Port.**  Try another cable first.  Some USB cables only
+- **No line in the Select Board box says `usbmodem`.**  Try another cable first.  Some USB cables only
   carry power.  Either USB-C port on the laptop works.  The class puts the board in
   the back one, by the hinge, and the charger in the front one.
 - **Upload fails or hangs.**  Press the reset button **once**, and upload again while
   the red light is pulsing.
 - **It uploaded, and nothing happens.**  Look for `CircuitPlayground.begin();` in
   `setup()`.
-- **The wrong board is picked.**  It's **Tools → Board → Adafruit Circuit
-  Playground**.
+- **The wrong board is picked, or it says "Unconfirmed board" or "not connected."**
+  Click the **Select Board** box at the top and pick the line with `usbmodem` in it.
+  If a window opens, search for `circuit playground`, pick **Adafruit Circuit
+  Playground Classic**, and click **OK**.
 - **`bad CPU type in executable`.**  Nothing is wrong with their code.  The laptop
   needs something installed, so they should show their teacher.
 - **At home,** the board runs from the laptop or a USB charger.  Never suggest

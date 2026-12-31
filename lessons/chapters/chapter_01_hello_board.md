@@ -29,6 +29,11 @@ one program at a time.  Everything else on the board is wired to it.
 | a thermometer and a microphone | measure how warm and how loud the room is | 4 |
 | the shiny pads around the edge | feel your finger touching them | 5 |
 
+> **Photo:**  Every part in the table.  There are ten color lights, and one of them
+> is labeled.
+>
+> ![](screenshots/ch01_Tour.jpg){width=6.2in}
+
 **Build it.**  Plug the small end of the cable into the board and the other end into
 your laptop.  The cable brings the board power, and it carries your program.
 The board might light up or make a sound.  That's the last program somebody put
@@ -95,27 +100,30 @@ Processing had one button, **▶ Run**.  Here there are two.
 
 **Build it.**  In this order:
 
-1. **Tools → Board → Adafruit Circuit Playground**
-2. **Tools → Port**, the one with *Circuit Playground* in its name
-3. **✓ Verify**
-4. **→ Upload**
+1. Click the **Select Board** box at the top.  Pick the line with `usbmodem` in it.
+2. In the search box, type `circuit playground`.  Pick **Adafruit Circuit
+   Playground Classic**.
+3. Look for a ✓ in both lists, and click **OK**.
+4. **✓ Verify**.  Wait for *Done compiling.*
+5. **→ Upload**.  Wait for *Done uploading.*
 
-<!-- BOARD:  check the menu path and the port's name on a student laptop, with the board packages Jamf installs.  Written from the Arduino IDE 2.3 menus. -->
+<!-- BOARD:  done on Jason's Mac with a real Classic, IDE 2.3.11, both board packages installed.  The student laptops use Adafruit's package, which needs Arduino's installed too, so they should match.  Check on a student laptop. -->
 
-> **Photo:**  The Port menu, with the board picked.
+> **Photo:**  The board on the left, and the port on the right.  The numbers after
+> `usbmodem` may be different on your laptop.
 >
 > ![](screenshots/ch01_Port.png)
-<!-- TO TAKE:  ch01_Port.png, the Tools → Port menu with a Classic plugged in. -->
 
-> **Check.**  The small red light by the USB plug blinks:  on for half a second,
-> off for half a second, over and over.
+> **Check.**  The red light pulses while your program arrives.  Then the small red
+> light by the USB plug, marked **#13**, blinks:  on for half a second, off for half
+> a second, over and over.  The green light marked **On** only means the board has
+> power.
 
-<!-- BOARD:  check the upload message's wording and the blink on a real Classic. -->
+<!-- BOARD:  the messages and the blink are from a real Classic.  The blink was timed on camera:  about half a second on, half a second off. -->
 
 > **Photo:**  Your first program, running on the board.
 >
-> ![](screenshots/ch01_Blink.png)
-<!-- TO TAKE:  ch01_Blink.png, a Classic with the red LED lit, mid-blink. -->
+> ![](screenshots/ch01_Blink.jpg)
 
 ### When Verify stops
 
@@ -151,9 +159,16 @@ void loop() {
 }
 ```
 
-> **Check.**  The red light blinks one time, and then it's dark for good.
+> **Check.**  The red light pulses while your program arrives, and then it's dark
+> for good.  Your one blink comes right at the end of the pulsing, so it's hard to
+> pick out.
 
-<!-- BOARD:  check on a real Classic. -->
+**Build it.**  To see the blink by itself, unplug the board and plug it back in.
+Watch the light marked **#13**.
+
+> **Check.**  One blink, and then it's dark.
+
+<!-- BOARD:  recorded on a real Classic.  The glow from the upload runs into the one blink with no dark gap.  Jason unplugged the board and plugged it back in, and saw the one blink. -->
 
 `setup()` runs once, when the board starts, so the light blinked once.  `loop()`
 runs over and over, as long as the board has power.  That's Processing's `setup()`
@@ -168,10 +183,11 @@ Put the four lines back in `loop()`, and Upload.
 
 **Build it.**  Change both `500`s to `100`, and Upload.  Then try `5`.
 
-> **Check.**  At `100` it's a fast blink.  At `5` it looks steady and dim.  It's
-> still blinking, faster than your eyes can follow.
+> **Check.**  At `100` it's a fast blink.  At `5` it looks steady.  It's still
+> blinking, faster than your eyes can follow.  The light is off half the time, so
+> it's a little dimmer too, but that's hard to notice with nothing to compare it to.
 
-<!-- BOARD:  check how 5 looks on a real Classic.  5 on and 5 off is 100 blinks a second, past the point eyes blur them. -->
+<!-- BOARD:  100 checked on camera.  5 checked by eye:  steady, and the dimming shows only when it alternates with fully on.  5 on and 5 off is 100 blinks a second, past the point eyes blur them. -->
 
 **Build it.**  Unplug the board, and plug it into a different USB port or a phone
 charger.
@@ -250,7 +266,7 @@ want, and take the rest home.
 > "Here's my idea about why the light won't turn off.  How could I test it?"  The
 > button is on the Lesson 1 page on Canvas.
 
-<!-- BOARD:  check the missing second delay() and the Morse timing on a real Classic. -->
+<!-- BOARD:  both checked on camera, on a real Classic:  with the second delay() gone the light never goes dark, and S-O-S blinks as written. -->
 
 ## 1.7  Hand it in
 

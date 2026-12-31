@@ -471,7 +471,7 @@ puts the rules into each lesson's prompt, in `lessons/flint/helpers/`.
 
 What a Sparky has to know about the Classic:
 
-- The board isn't under **Tools → Port**.  Usually the cable:  some USB cables
+- No line in the **Select Board** box says `usbmodem`.  Usually the cable:  some USB cables
   carry power only, and a cable from home is the first suspect.
 - Upload fails, or hangs.  Press the reset button once.  The red LED pulses
   while the board waits for a program, for about eight seconds, and the upload
@@ -479,7 +479,10 @@ What a Sparky has to know about the Classic:
   never suggest it.)
 - "It uploaded, but nothing happened."  `CircuitPlayground.begin()` is missing
   from `setup()`.
-- The wrong board is chosen under **Tools → Board**.
+- The wrong board is chosen, or the box says "Unconfirmed board."  With both
+  Arduino's and Adafruit's board packages installed, the IDE sees the Classic
+  and doesn't name it.  Pick the `usbmodem` line, then **Adafruit Circuit
+  Playground Classic**.
 - At home:  the board runs on USB power or a battery pack, and nothing else
   gets connected to it.
 

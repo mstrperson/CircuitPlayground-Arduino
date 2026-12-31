@@ -17,7 +17,9 @@ in [`teaching_order.md`](../teaching_order.md).
 
 **Before class**
 
-- Diffusers for everyone:  plain paper, tissue paper, or gauzy cloth.
+- Diffusers for everyone.  Several layers of tissue work best:  the lights stay
+  separate, even at full brightness.  One sheet of printer paper works too, but the
+  bright ones run together.
 - The *Brown; color is weird* video cued up.  **Timestamps:  Jason's to pick.**
   The plan leaves five minutes for it.
 - Processing open on the projector, with **Tools → Color Selector** showing.
@@ -28,7 +30,7 @@ in [`teaching_order.md`](../teaching_order.md).
 | 5 to 15 | Talk 2.1 | A pixel is three lights | 2.1 |
 | 15 to 21 | Talk 2.2 | Processing's colors on the ring | 2.2 |
 | 21 to 27 | Talk 2.3 | The board turns itself down | 2.3 |
-| 27 to 37 | Talk 2.4 | Brown needs a neighbor, with the video | 2.4 |
+| 27 to 37 | Talk 2.4 | Brown needs a picture, with the video | 2.4 |
 | 37 to 41 | Talk 2.5 | Your eyes aren't measuring tools | 2.5 |
 | 41 to 52 | Work | Match your own color | 2.6 |
 | 52 to 55 | Close | Three questions | |
@@ -90,19 +92,22 @@ on before anyone uploads.**
 **Ask.**  "What happened to pixel 4?"  It lit up.  "And is brown brown yet?"
 It should still look orange.
 
-## Talk 2.4 - Brown needs a neighbor
+## Talk 2.4 - Brown needs a picture
 
 **Say.**  "Now the numbers get there whole, and it's still orange.  So this part
 is your eyes."
 
 **Show.**  The video.
 
-**Say,** right after it:  "Brown is dark orange with something brighter beside
+**Say,** right after it:  "Brown is dark orange with brighter things all around
 it.  A screen always has something brighter nearby.  Our pixel is by itself.
 Grey is the same trick:  dim white, next to something brighter."
 
 **Everyone does.**  Make pixel `1` full white, `255, 255, 255`, beside the brown
-on pixel `2`.  "Is it any browner?  Ask your neighbor."  Let them disagree.
+on pixel `2`.  "Is it any browner?  Ask your neighbor."  It will still
+look orange.  A screen's pixels are too small to see one at a time, so they blend
+into one picture, and brown is a color inside a picture.  The ring is ten separate
+lights with dark board between them, and the eye never joins them up.
 
 ## Talk 2.5 - Your eyes aren't measuring tools
 
@@ -212,6 +217,10 @@ Look for the three quick flashes on pixel `1`.
 **Everyone does.**  Something red, almost touching the eye.  Then green, then
 blue.
 
+**Watch for** things that aren't quite the color their owner says.  A teal thing is
+some green and some blue, and it's harder to copy than a plain red or a pale blue.
+Have a few plain-colored things ready to lend.
+
 **Ask.**  "Is the copy as strong as the real thing?"  It should look paler.
 
 ## Talk 2.9 - Washed out
@@ -226,7 +235,9 @@ together make white."
 
 **Ask.**  "So what happens if we make it darker?"  Predict first.
 
-**Everyone does.**  Cup a hand around the sensor and the object.  Compare.
+**Everyone does.**  Cup a hand around the sensor and the object.  Compare.  Expect
+little change:  with a shiny red thing, the copy was pink both ways.  Pixel `1`'s own
+light still gets in.  That sets up `gamma8()`, where the change is easy to see.
 
 ## Talk 2.10 - `gamma8()`
 
@@ -275,8 +286,6 @@ one named aloud.
 
 ## To check on a real board
 
-Every color in this plan is a prediction from the library's code.  Before Day 1,
-check that brown looks orange at full brightness, that pixel `4` goes from dark to
-lit, and how red at `128` compares with `255`.  Before Day 2, check that the copy
-looks washed out in your room's light, and what a cupped hand and `gamma8()` do to
-it.
+Every Check in this lesson was tried on a real Classic, on one Mac, by eye.  Colors
+depend on the room and the diffuser, so look at your own board in your own room
+before class.  Nobody has tried a plain green thing on Day 2 yet.

@@ -91,20 +91,19 @@ same, but GCC 7 may report the missing semicolon on the line after.  The chapter
 avoids saying which line is highlighted, and says to look at the line above.
 Check all three on a student laptop.
 
-**Not checked:  everything the board does.**  No board was plugged in.  Every
-Check about the board carries a `<!-- BOARD:  ... -->` comment.  `grep -n
-'BOARD:' chapter_01_hello_board.md` lists them:
+**Checked on a real Classic, on Jason's Mac (IDE 2.3.11):**  the board and port steps
+in 1.3, *Done compiling.*, *Done uploading.*, the half-second blink, and the
+two pictures.  On camera:  the `100` blink, S-O-S, and the light that never goes dark
+with the second `delay()` gone.  The `setup()` sketch goes dark for good, but its one
+blink runs into the red glow of the upload.  Unplugging the board and plugging it back in
+shows the blink by itself, and 1.4 has students do that.  By eye, `delay(5)` looks
+steady, and dimmer only next to a light that's fully on.
 
-1. the **Tools → Board** and **Tools → Port** menu path, and the port's name,
-   with the board packages Jamf installs
-2. the IDE's upload message, and the blink
-3. one blink when the code is in `setup()`
-4. `delay(5)` looking steady
-5. the light looking always on with the second `delay()` gone
-6. blinking from a phone charger
+**Not checked yet.**  Checks about the board carry a `<!-- BOARD:  ... -->` comment.  `grep -n
+'BOARD:' chapter_01_hello_board.md` lists them all:
 
-**Photos to take**, each marked `<!-- TO TAKE -->`:  `ch01_Port.png`, the Port
-menu;  `ch01_Blink.png`, the board mid-blink.
+1. the board and port steps again, with the board packages Jamf installs
+2. blinking from a phone charger
 
 ## 6.  Meetings
 
@@ -139,3 +138,5 @@ the hand-in section are the first things to cut if it runs long in the room.
 4. **Board and port.**  Which board packages does Jamf install?  If both
    Arduino's and Adafruit's are there, **Adafruit Circuit Playground** appears
    twice in **Tools → Board**, and the chapter should say which one.
+   **Answered:**  Adafruit's.  It uses Arduino's core and uploader, so both are
+   installed, and the chapter says **Adafruit Circuit Playground Classic**.

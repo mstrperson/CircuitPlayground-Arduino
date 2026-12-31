@@ -115,19 +115,22 @@ the script and a diff confirm both.
 brightness, lit at `255`;  the Watch out's order;  the three flashes;  both
 tables.
 
-**Not checked:  how anything looks.**  No board was plugged in.  Every Check
-about the board carries a `<!-- BOARD:  ... -->` comment.  `grep -n 'BOARD:'
+**Day 1 is checked on a real Classic**, by eye, under paper and tissue.  So is Day 2, with
+red, pale blue, and teal things;  a true green hasn't been tried.  Checks about the board carry a `<!-- BOARD:  ... -->` comment.  `grep -n 'BOARD:'
 chapter_02_color_is_weird.md` lists them.  The ones most likely to need
 rewriting:
 
-1. Step 2's predictions:  yellow about right, brown dim orange, grey dim white.
-2. 2.4's *"you have to get all the way down to `32`"*.
-3. Step 5's *"more pink than red,"* and Step 7's *"more red, less pink."*
+1. Step 2, **checked** under one sheet of printer paper:  yellow about right, brown
+   orange, grey pale blue (the prediction was dim white), pixel `4` off.
+2. 2.4, **checked:**  the brown looks orange, even beside full white.  2.5,
+   **checked:**  `128` looks nearly as bright as `255`.
+3. Step 5's *"more pink than red,"* **checked** with a shiny red object.  Step 7's
+   *"more red, less pink,"* **checked:**  distinctly redder.
 
-Steps 4 and 6 make no prediction on purpose.  They're explorations, and the
-chapter gives the mechanism and leaves the result to the room.
+Step 6, cupping a hand around the red thing, made no difference anyone could see
+with a shiny red object.  2.9 now says it may still look pink.
 
-**Photos to take:**  `ch02_SideBySide.png`, five colors under paper.  More would
+**Photos:**  `ch02_SideBySide.jpg`, five colors under paper, is taken.  More would
 help:  the three flashes, and a copy beside the thing it copied.  Every photo of
 the ring is taken with a diffuser on (`COURSE_PLAN.md`, *Diffusers*).
 
