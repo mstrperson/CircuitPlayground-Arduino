@@ -112,7 +112,7 @@ black.  On a pixel, it means no light at all.
 
 ```cpp
   CircuitPlayground.begin();
-  CircuitPlayground.setBrightness(255);                // all the way up:  use a diffuser
+  CircuitPlayground.setBrightness(255);    // all the way up:  use a diffuser
 ```
 
 `setBrightness()` takes a number from `0` to `255`.  At `255`, each pixel gets
@@ -187,7 +187,8 @@ Write down which numbers it took.
 
 **Optional:**  light all ten pixels, a rainbow around the ring.
 
-Hand in your sketch, and a video of your ring with the diffuser on.
+In the last five minutes of class, record a video of your ring with the diffuser on.
+Turn in your sketch and the video on Canvas.
 
 ---
 
@@ -317,8 +318,9 @@ copy best?  Which ones does it get wrong, and what does it show?
 **Optional:**  show the sensed color on all ten pixels, with ten
 `setPixelColor()` lines.
 
-Hand in your `ColorSensor` sketch, and a video of three things held up to the eye.
-Say what each one is as you hold it up.
+In the last five minutes of class, record a video of three things held up to the eye.
+Say what each one is as you hold it up.  Turn in your `ColorSensor` sketch and the
+video on Canvas.
 
 ---
 

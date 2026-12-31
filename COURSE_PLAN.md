@@ -126,6 +126,8 @@ the second quarter of the 2027-28 school year at the latest.
 | The software | Arduino IDE 2.x and Adafruit's `Adafruit_CircuitPlayground` library, as it is:  no helper library of our own (Jason, 9.5).  Students' 1:1 laptops get Rosetta from Jamf, which the Classic's compiler needs, until section 1 is done |
 | The bar for a core lesson | What *every* sixth grader can be expected to do.  Anything past that is a bonus lesson |
 | The hand-in | **The code, and a video of the board doing something** (Jason, 2026-12-11).  Section 8 |
+| Homework | **None** (Jason, 2026-12-31).  When there's something to turn in, the last five minutes of class are for recording the video and uploading everything to Canvas |
+| The levels | The Processing quarter's four, in every chapter:  Getting Started, Got It Working, **Made It Mine** (the goal for everyone), and Went Beyond.  Each path has its own way to get to Made It Mine (Jason, 2026-12-31) |
 | A book? | **Yes**, the same textbook treatment as the first quarter, built from the lessons:  *"I found that very helpful"* (Jason, 9.6) |
 
 ### The shape of the quarter
@@ -422,8 +424,8 @@ it.
 The video is the hand-in that shows the work, so it needs the same care
 Appendix 1 gave saving and zipping:  a help page, steps, and pictures.  How
 students record it is settled (Jason, 9.4):  **Photo Booth, on their own 1:1
-laptop**, holding the board up to the camera.  The laptop goes home too, so
-it's the same at home.  The help page and its screenshots come from Photo Booth
+laptop**, holding the board up to the camera, in the last five
+minutes of class.  The help page and its screenshots come from Photo Booth
 on Jason's Mac, the way Appendix 1's came from Processing.
 
 What makes a good video goes on every assignment's rubric:  short, the board
@@ -444,7 +446,7 @@ first quarter's.  What changed:
 
 | | Processing | Here |
 |---|---|---|
-| When students use it | from the start of the lesson | after the talks, on a path, or at home |
+| When students use it | from the start of the lesson | after the talks, on a path |
 | Its first move | help with what's asked | ask what they're making, and what they've tried |
 | Code | blanks first, and the whole thing when asked again | one to three lines at a time;  finished only after they've run something |
 | A whole sketch | for a student who missed class, or asks for it | the starter code, always, on the first ask.  A student's own lost code, when they can say what it did.  Otherwise no |
@@ -490,7 +492,9 @@ What a Sparky has to know about the Classic:
 
 ## 8.  Handing in
 
-Two things for every assignment:  the code and the video.
+Two things for every assignment:  the code and the video.  Both go to Canvas in the
+last five minutes of class, because there's no homework.  That makes the SketchZipper
+changes below a must before Lesson 1:  students need to zip a sketch in under a minute.
 
 **The code.**  Processing's hand-in is SketchZipper, which puts a zip on the
 Desktop.  It only reads Processing's sketchbook and only counts a folder as a

@@ -229,8 +229,16 @@ Everybody already has a blinking light, or can get one from section 1.2.
 over, and the program lives on the board.  If a student can't, send them to 1.4 and
 ask them to try it.  Don't give them the sentence.
 
-**What they hand in:**  a sketch that blinks a pattern they chose and can explain, line
-by line, and a ten-second video.
+**What they hand in:**  the sketch from their path, a ten-second video of the board
+running it, and a sentence or two about what they found out.  They turn it in during
+the last five minutes of class.  There's no homework, so never tell a student to finish
+something at home.  Help them get their own sentence out, and don't write it for them.
+
+**How they know how they're doing.**  Four levels:  *Getting Started*, *Got It
+Working* (the red light blinks), *Made It Mine*, and *Went Beyond*.  *Made It Mine* is
+the goal for everyone, and each path in the book has its own star that says what it
+looks like.  If a student asks whether they're done, have them read you the star on
+their path and show you how they met it.
 
 ## If they know you from last quarter
 

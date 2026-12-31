@@ -3,7 +3,7 @@
 
 void setup() {
   CircuitPlayground.begin();
-  CircuitPlayground.setBrightness(255);                // all the way up:  use a diffuser
+  CircuitPlayground.setBrightness(255);    // all the way up:  use a diffuser
   CircuitPlayground.setPixelColor(0, 255, 80, 80);     // Chapter 1's blob
   CircuitPlayground.setPixelColor(1, 255, 255, 0);     // yellow
   CircuitPlayground.setPixelColor(2, 150, 75, 0);      // brown?

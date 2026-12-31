@@ -35,11 +35,11 @@ doesn't, installing it takes an administrator's password, so ask ahead of time.
 | 21 to 31 | 1.3 | Send it to the board |
 | 31 to 36 | 1.4 | Once, and over and over |
 | 36 to 39 | 1.5 | Waiting, and unplugging |
-| 39 to 52 | 1.6 | Students pick a path |
-| 52 to 55 | 1.7 | Close |
+| 39 to 50 | 1.6 | Students pick a path |
+| 50 to 55 | 1.7 | Record the video, and upload to Canvas |
 
 **If time runs short.**  Shorten 1.5, and let students find the fast blink on their
-own.  Protect 1.4 and the paths.  Section 1.4 is the idea the whole quarter leans
+own.  Protect 1.4, the paths, and the last five minutes.  Section 1.4 is the idea the whole quarter leans
 on, and the paths are where a wide room gets what it needs.
 
 ---
@@ -179,7 +179,7 @@ answered it differently the first time take it now.
 
 ## Work 1.6 - Pick a path
 
-**The idea.**  Everyone has the big idea now.  These thirteen minutes are for going
+**The idea.**  Everyone has the big idea now.  These eleven minutes are for going
 somewhere with it, and the five paths let students of very different readiness do
 real work at the same time, on the same four lines of code.
 
@@ -196,22 +196,24 @@ rank and stop choosing by interest.
 | The light that won't turn off | reasoning from evidence | students who like a puzzle more than a product |
 | Send a message | noticing repetition, and naming it with a function | students who are already comfortable and want something with more to hold in mind |
 
+**Every path has a star.**  It says what *Made It Mine* looks like on that path, and
+the five are different on purpose.  A pattern, an explanation, and a page of code on
+paper can all meet the same goal.
+
 **Every path has a second half.**  *Keep going* is where each one gets harder, so a
 student can go deep on any of them.  *Be the board* ends in writing code on paper
 for another person to run, and that's as demanding as anything on the page.
 
 **Be ready for** a student who picks something far too big or far too comfortable.
 Let it ride for a few minutes.  They learn something about choosing, and that's
-worth more than the pattern.  Then offer a nudge that leaves the choice with them:
+worth more than the pattern.  Then offer a nudge that leaves the choice to them:
 *what would make this more interesting?* or *which part could you get working
 first?*
 
-**Be ready for** *I don't know what I'm supposed to do.*  Often the directions are right
-in front of the student who says it.  Sit down and ask them to read you the first
-sentence, and then do only that.  Some will stop again before the second sentence, so
-stay for that one too.  Watch as well for the student who isn't saying anything and
-has the same blinking light they had ten minutes ago.  Go to them.  Nobody else in
-the room is going to.
+**Be ready for** *I don't know what I'm supposed to do.*  Sit down with them, have them
+read you the first sentence, and do just that part together.  Stay for the second one
+if they need it.  Check on the quiet students too, especially anyone whose light is
+blinking the same way it was ten minutes ago.
 
 **Where Sparky fits.**  Keep Sparky closed through the talks, and let it come out here.
 It's set up to kick ideas around, suggest an experiment, and explain an error message.
@@ -219,7 +221,7 @@ It will always give out the starter code, and it won't invent the rest.  If a st
 what they want to make first.
 
 **Be ready for** *can I do something different?*  They're asking permission for
-something that doesn't need any.  Tell them you're confident they can.
+something that doesn't need any.
 
 **As you walk,** ask about the thinking before the product.  *What did you expect it
 to do?*  *What did you try?*  *Which line makes that pause?*  Say plainly what's
@@ -235,20 +237,25 @@ to see.  A good test is putting back a very small `delay()` and making it bigger
 
 ## Close 1.7 - Hand it in
 
-**The idea.**  Bring everyone back for three minutes, wherever they are.  Unfinished
-is fine:  the board and the laptop both go home.  The sketch and the video are
-homework.
+**The idea.**  Stop the paths with five minutes left, wherever students are.  They
+record ten seconds of their board in Photo Booth, and turn in the sketch, the video,
+and a sentence or two on Canvas before they leave.  There's no homework, so this is
+the only time they have to do it.
 
-**Ask** two or three students from *different* paths what they found out.  It shows
-the room that every path went somewhere, and it lets students hear about the ones
-they didn't take.
+**Be ready for** groans from students in the middle of something.  Unfinished work is
+fine to turn in.  They keep the sketch, and they can go on with it whenever they like.
 
-**Ask everyone:**  what runs once, what runs over and over, and what will your board
-do when you plug it in at home?
+**Be ready for** uploads that take a while when the whole room sends a video at once.
+Keep the videos to ten seconds.  Students who finish first can help a neighbor hold
+the board steady.
 
-**What you're looking for in the hand-in.**  A pattern the student chose, and a sketch
-they can explain.  A short heartbeat that a student understands completely meets the
-goal.  A long program they can't explain is the start of a conversation.
+**Ask** while the videos upload.  Find two or three students from *different* paths,
+and have them say what they found out.  Then ask everyone:  what runs once, what runs
+over and over, and what will your board do when you plug it in somewhere else?
+
+**What you're looking for.**  *Made It Mine* on the path the student picked.  A short
+heartbeat that a student understands completely gets there.  A long program they can't
+explain is the start of a conversation.
 
 ## Answers to Check your understanding
 

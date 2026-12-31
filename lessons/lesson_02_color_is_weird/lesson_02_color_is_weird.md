@@ -6,8 +6,8 @@ in [`teaching_order.md`](../teaching_order.md).
 
 **By the end, every student can say:**
 
-- Day 1:  "A pixel is red, green, and blue light.  Brown is dark orange next to
-  something brighter."
+- Day 1:  "A pixel is red, green, and blue light.  Brown is dark orange, in a
+  picture with brighter colors around it."
 - Day 2:  "The sensor only measures how much light.  The board flashes red,
   green, and blue to work out the color."
 
@@ -24,16 +24,16 @@ in [`teaching_order.md`](../teaching_order.md).
   The plan leaves five minutes for it.
 - Processing open on the projector, with **Tools → Color Selector** showing.
 
-| Minutes | | Topic | Chapter |
-|---|---|---|---|
-| 0 to 5 | Open | Review, and a prediction | opening |
-| 5 to 15 | Talk 2.1 | A pixel is three lights | 2.1 |
-| 15 to 21 | Talk 2.2 | Processing's colors on the ring | 2.2 |
-| 21 to 27 | Talk 2.3 | The board turns itself down | 2.3 |
-| 27 to 37 | Talk 2.4 | Brown needs a picture, with the video | 2.4 |
-| 37 to 41 | Talk 2.5 | Your eyes aren't measuring tools | 2.5 |
-| 41 to 52 | Work | Match your own color | 2.6 |
-| 52 to 55 | Close | Three questions | |
+| Minutes | Section | What happens |
+|---|---|---|
+| 0 to 5 | Open | Review, and a prediction |
+| 5 to 15 | 2.1 | A pixel is three lights |
+| 15 to 21 | 2.2 | Processing's colors on the ring |
+| 21 to 27 | 2.3 | The board turns itself down |
+| 27 to 37 | 2.4 | Brown needs a picture, with the video |
+| 37 to 41 | 2.5 | Your eyes aren't measuring tools |
+| 41 to 50 | 2.6 | Match your own color |
+| 50 to 55 | Close | Record the video, and upload to Canvas |
 
 **Running late?**  Cut Talk 2.5 first.  If you do, spend a minute on it before
 `gamma8()` on Day 2, which depends on it.
@@ -134,13 +134,14 @@ that one?"
 ## Close
 
 1. "What does a pixel do with `0, 0, 0`?"  (It's off.)
-2. "Why did brown look orange?"  (Brown is dark orange beside something
-   brighter, and the pixel had no neighbor.)
+2. "Why did brown look orange?"  (Brown is dark orange with brighter
+   colors all around it in a picture, and the ring isn't a picture.)
 3. "What does `setBrightness(255)` do, and where does it go?"  (Turns the ring all
    the way up, right after `begin()`.)
 
-**The hand-in**, the sketch and a video of the ring under a diffuser, goes home
-with them.
+**The hand-in** is the sketch and a video of the ring under a diffuser.  Students
+record it and upload it to Canvas before they leave.  Ask the questions while the
+videos upload.
 
 **Say.**  "Today you sent colors to the board.  Next time the board looks at a
 color and tells you what it sees."
@@ -154,25 +155,25 @@ color and tells you what it sees."
 - Things to hold up:  sticky notes or construction paper in red, green, and blue,
   and a few shiny, black, and white things.
 - `examples/Lesson02_ColorSensor` on your own board.
-- A piece of red paper at the front for Talk 1.
+- A piece of red paper at the front for 2.7.
 
-| Minutes | | Topic | Chapter |
-|---|---|---|---|
-| 0 to 4 | Open | Review, and the question | |
-| 4 to 11 | Talk 2.7 | How a sensor that can't see color sees color | 2.7 |
-| 11 to 28 | Talk 2.8 | The sketch, typed together, then hold something up | 2.8 |
-| 28 to 35 | Talk 2.9 | Washed out | 2.9 |
-| 35 to 41 | Talk 2.10 | `gamma8()` | 2.10 |
-| 41 to 52 | Work | What does it see well? | 2.11 |
-| 52 to 55 | Close | Three questions | |
+| Minutes | Section | What happens |
+|---|---|---|
+| 0 to 4 | Open | Review, and the question |
+| 4 to 11 | 2.7 | How a sensor that can't see color sees color |
+| 11 to 28 | 2.8 | The sketch, typed together, then hold something up |
+| 28 to 35 | 2.9 | Washed out |
+| 35 to 41 | 2.10 | Even out the brightness, with `gamma8()` |
+| 41 to 50 | 2.11 | What does it see well? |
+| 50 to 55 | Close | Record the video, and upload to Canvas |
 
-**Running late?**  Cut Talk 4.  The sketch works without it, and the chapter
+**Running late?**  Cut 2.10.  The sketch works without it, and the chapter
 covers it.
 
 ## Open
 
 **Ask.**  "What three lights are inside a pixel?"  You need red, green, and blue
-fresh in the room for Talk 1.
+fresh in the room for 2.7.
 
 **Say.**  "Find the eye printed on your board.  That's a light **sensor**.  A
 sensor measures something in the world and turns it into a number."
@@ -239,7 +240,7 @@ together make white."
 little change:  with a shiny red thing, the copy was pink both ways.  Pixel `1`'s own
 light still gets in.  That sets up `gamma8()`, where the change is easy to see.
 
-## Talk 2.10 - `gamma8()`
+## Talk 2.10 - Even out the brightness
 
 **Say.**  "Last time, `128` looked nearly as bright as `255`.  `gamma8()` fixes
 that.  Give it `255`, and it gives back `255`.  Give it `128`, and it gives back
@@ -262,8 +263,9 @@ came out too big?"
 
 **Finished early:**  the sensed color on all ten pixels, with ten lines.
 
-Leave the last two minutes for the video:  three things held up to the eye, each
-one named aloud.
+**The hand-in** is the sketch and a video of three things held up to the eye, each one
+named aloud.  Stop with five minutes left, so students can record it and upload it to
+Canvas before they leave.
 
 ## Close
 
@@ -278,7 +280,8 @@ one named aloud.
 1. Off.  No light at all.
 2. The board shrinks each color as you set it.  A small number is already `0` by
    the time a late `setBrightness()` turns it up.
-3. Brown is dark orange beside something brighter, and the pixel is alone.
+3. Brown is dark orange with brighter colors all around it in a picture.  A pixel is
+   one separate light, so you see the orange.
 4. It flashes red, green, and blue, and measures what bounces back each time.
 5. The room, and pixel `1`'s own light going sideways into the eye.
 

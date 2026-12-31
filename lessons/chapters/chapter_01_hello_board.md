@@ -202,7 +202,9 @@ The program lives on the board now, until somebody uploads another one.
 
 Everybody has a blinking light.  Where you go next is up to you.  These paths go
 in different directions, and you can start with any of them.  Switch whenever you
-want, and take the rest home.
+want.
+
+The star at the end of each path is **Made It Mine**, the goal for everyone.
 
 > **Path:  Make a pattern**
 >
@@ -211,6 +213,9 @@ want, and take the rest home.
 >
 > **Keep going.**  A lighthouse is a short flash and a long dark.  What else
 > blinks?  Make a pattern that somebody could guess just by watching.
+>
+> ⭐ **Made It Mine.**  My board blinks a pattern I chose, and I can say which line
+> makes each pause.
 
 > **Path:  Be the board**
 >
@@ -221,6 +226,9 @@ want, and take the rest home.
 >
 > **Keep going.**  Write a new pattern on paper, in code, and hand it over.  Does
 > your partner do what you meant?  Fix it on paper, and then type it in.
+>
+> ⭐ **Made It Mine.**  I wrote a pattern on paper, my partner acted it out, and then I
+> got it running on my board.
 
 > **Path:  Break it on purpose**
 >
@@ -230,6 +238,9 @@ want, and take the rest home.
 >
 > **Keep going.**  Break your sketch in a new way, and trade laptops.  Can your
 > partner fix it using only the message?
+>
+> ⭐ **Made It Mine.**  I broke my sketch in a way I thought of myself, I fixed it, and I
+> can say what the message was telling me.
 
 > **Path:  The light that won't turn off**
 >
@@ -238,6 +249,9 @@ want, and take the rest home.
 >
 > **Keep going.**  The light looks like it's always on, and `redLED(false)` is still
 > in there.  What's going on?  Think of a way to test your idea, and try it.
+>
+> ⭐ **Made It Mine.**  I tried my own test, and I can explain why the light looks like
+> it's always on.
 
 > **Path:  Send a message**
 >
@@ -257,25 +271,40 @@ want, and take the rest home.
 > ```
 >
 > Now `dot();` blinks one dot.  Write `dash()`, and then blink your name.
+>
+> ⭐ **Made It Mine.**  My board blinks a message I chose, and I can point to the code
+> for each letter.
 
-> **Ask Sparky.**  Sparky has a smaller job this quarter.  Class is where you learn
-> the new thing.  Sparky is for afterward, when you're on a path and want to talk
-> over an idea or get unstuck.  Try something first, and then say what you tried and
-> what the board did.  Good things to ask:  "What else could I make that blinks?",
-> "I expected two quick blinks, and I only see one.  What should I check?", or
-> "Here's my idea about why the light won't turn off.  How could I test it?"  The
-> button is on the Lesson 1 page on Canvas.
+> **Ask Sparky.**  Class is where you learn the new thing.  Sparky is for afterward,
+> when you're on a path and want to talk over an idea or get unstuck.  Try something
+> first, and then say what you tried and what the board did.  Good things to ask:
+> "What else could I make that blinks?", "I expected two quick blinks, and I only see
+> one.  What should I check?", or "Here's my idea about why the light won't turn off.
+> How could I test it?"  The button is on the Lesson 1 page on Canvas.
 
 <!-- BOARD:  both checked on camera, on a real Classic:  with the second delay() gone the light never goes dark, and S-O-S blinks as written. -->
 
 ## 1.7  Hand it in
 
-Whichever path you took, hand in two things:  a sketch that blinks a pattern you
-chose, and a ten-second video of your board running it.  Record the video in
-**Photo Booth**, holding the board up to the camera so it fills the frame.
-Appendix 1 walks through both.
+The last five minutes of class are for turning in your work.  Stop where you are.
+It's fine if it isn't finished.
 
-Pick a sketch you can explain, line by line.
+1. Open **Photo Booth**, and hold your board up to the camera so it fills the frame.
+   Record ten seconds of it running.
+2. Open the Lesson 1 assignment on Canvas.  Turn in the sketch from your path, and
+   the video.
+3. Add a sentence or two about what you found out.
+
+Appendix 1 walks through it, with pictures.
+
+### Where am I?
+
+| Level | What it looks like |
+|---|---|
+| **Getting Started** | My sketch isn't on the board yet.  **Next step:**  press Verify and read the message, or check that the Select Board box shows my board. |
+| **Got It Working** | The red light on my board blinks. |
+| **Made It Mine** ⭐ | …and I did what the star on my path says.  This is the goal for everyone. |
+| **Went Beyond** | …and I took it somewhere the lesson didn't ask for. |
 
 ---
 

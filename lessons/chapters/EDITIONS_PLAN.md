@@ -124,8 +124,8 @@ anyway, with its own chapter list.  The changes on top of that:
 2. **The weave.**  For the teacher version, take each `## Talk N.M` and
    `## Work N.M` from the lesson plan, and put it in front of `## N.M` in the
    chapter.  The opening goes before the meeting's first section, and the close is
-   the hand-in section's own band.  **Done for a one-meeting chapter.**  Chapter 2
-   needs its two days matched up.
+   the hand-in section's own band.  **Done**, for one meeting
+   or two.  Each day gets its own glance, Open, and Close, and starts on a new page.
 3. **The teacher band,** and the **Path** box.  **Done.**
 4. **A check that stops the build** when a talk has no section, when a section has no
    talk, or when the number of answers doesn't match the number of questions.
@@ -176,5 +176,6 @@ are a very wide group in this regard."*
   path (`COURSE_PLAN.md`, 7).  Chapter 2's is still in the old place, and moves when
   Lesson 2 is rewritten.
 - **One standard for all of them:**  can the student explain their program?
-- **They need time.**  Chapter 1's work time went from seven minutes to thirteen, by
+- **They need time.**  Chapter 1's work time went from seven minutes to thirteen (eleven, once
+  the hand-in moved into class), by
   moving the deliberate error out of the talks and into a path.

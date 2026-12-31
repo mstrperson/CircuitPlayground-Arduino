@@ -195,8 +195,10 @@ end
 -- there is one, for the banner and the Word title.
 local function take_title(piece)
   local title, after = piece:match("^#%s+([^\n]+)\n(.*)$")
-  local subtitle, rest = after:match("^%s*%*([^%*\n][^\n]*)%*%s*\n(.*)$")
-  if subtitle then return title, subtitle, trim_rules(rest) end
+  local subtitle, rest = after:match("^%s*%*([^%*\n][^%*]*)%*%s*\n(.*)$")
+  if subtitle and not subtitle:find("\n%s*\n") then
+    return title, (subtitle:gsub("%s*\n%s*", " ")), trim_rules(rest)
+  end
   return title, nil, trim_rules(after)
 end
 
@@ -1217,57 +1219,99 @@ local function band(title, minutes, body)
   return ("\n" .. head .. "\n\n" .. body):gsub("\n", "\n> "):sub(2) .. "\n"
 end
 
--- Puts each piece of the lesson plan just ahead of the chapter section with the
--- same number, and stops if the two don't line up.  One meeting for now:  a
--- chapter with days needs its plan's days matched up too (EDITIONS_PLAN.md, 6).
-local function weave(cfg)
-  assert(#cfg.meetings == 1, "the teacher version can't weave a chapter with two meetings yet")
-  local plan = sections_of(slurp(cfg.plan))
-  local talks, open, answers, problems = {}, nil, nil, {}
-  local glance = plan[1].body:match("\n%-%-%-\n+(.*)$")
-  assert(glance, "no '---' above the plan's overview")
-  local minutes = {}
-  for time, section in glance:gmatch("\n| (%d+ to %d+) | (%S+) |") do minutes[section] = time end
-  for k = 2, #plan do
-    local s = plan[k]
-    local kind, number, title = s.heading:match("^(%a+) (%d+%.%d+) %- (.+)$")
-    if number then talks[number] = { title = title, body = s.body }
-    elseif s.heading:match("^Open") then open = s
-    elseif s.heading:match("^Answers") then answers = s.body
-    elseif s.heading:match("^To check on a real board") then   -- a note to ourselves
-    else problems[#problems + 1] = "plan heading not used:  " .. s.heading end
+-- Cuts Markdown at its `# Day` headings, leaving code fences alone.  Returns what
+-- comes before the first one, and a list of { heading, body }.  A chapter with one
+-- meeting has no Day headings, and its list is empty.
+local function days_of(md)
+  local before, days, fenced = {}, {}, false
+  for line in (md .. "\n"):gmatch("(.-)\n") do
+    if strip_prefix(line):match("^```") then fenced = not fenced end
+    local heading = not fenced and line:match("^# (Day %d+.*)$")
+    if heading then days[#days + 1] = { heading = heading, body = {} }
+    else table.insert(#days > 0 and days[#days].body or before, line) end
   end
-  if not open then problems[#problems + 1] = "the plan has no Open" end
+  for _, d in ipairs(days) do d.body = trim_rules(table.concat(d.body, "\n")) end
+  return trim_rules(table.concat(before, "\n")), days
+end
 
-  local chapter = sections_of(slurp(cfg.source))
-  local title, subtitle, intro = take_title(chapter[1].body)
-  local out = { "# " .. title, "\n*" .. subtitle .. "*\n",
-    band("Lesson " .. cfg.number .. " at a glance", nil, glance),
-    band(open.heading, minutes.Open, open.body), intro, "" }
-  for k = 2, #chapter do
-    local s = chapter[k]
-    local number = s.heading:match("^(%d+%.%d+)")
-    if number then
-      local t = talks[number]
-      if t then
-        if not minutes[number] then problems[#problems + 1] = "no minutes for " .. number end
-        out[#out + 1] = band(number .. "  " .. t.title, minutes[number], t.body)
-        talks[number] = nil
-      else problems[#problems + 1] = "no teacher's part for section " .. number end
+-- Puts each piece of the lesson plan just ahead of the chapter section with the
+-- same number, and stops if the two don't line up.  Each meeting gets its own
+-- glance and Open.  A Close with no number goes after the meeting's last section.
+local function weave(cfg)
+  local plan_top, plan_days = days_of(slurp(cfg.plan))
+  local top, days = days_of(slurp(cfg.source))
+  local problems, out = {}, {}
+  assert(#plan_days == #days, ("the plan has %d days and the chapter has %d"):format(#plan_days, #days))
+  local lesson = "Lesson " .. cfg.number
+  local answers
+
+  -- One meeting:  its overview, its plan sections, and its chapter sections.
+  local function meeting(name, glance, plan, chapter, intro)
+    local talks, minutes, open, close = {}, {}, nil, nil
+    for time, section in glance:gmatch("\n| (%d+ to %d+) | (%S+) |") do minutes[section] = time end
+    for k = 2, #plan do
+      local s = plan[k]
+      local kind, number, title = s.heading:match("^(%a+) (%d+%.%d+) %- (.+)$")
+      if number then talks[number] = { title = title, body = s.body }
+      elseif s.heading:match("^Open") then open = s
+      elseif s.heading:match("^Close") then close = s
+      elseif s.heading:match("^Answers") then answers = s.body
+      elseif s.heading:match("^To check on a real board") then   -- a note to ourselves
+      else problems[#problems + 1] = "plan heading not used:  " .. s.heading end
     end
-    local body = s.body
-    local before, questions = body:match("^(.-### Check your understanding\n)(.*)$")
-    if questions then
-      local _, asked = ("\n" .. questions):gsub("\n%d+%. ", "")
-      local _, answered = ("\n" .. (answers or "")):gsub("\n%d+%. ", "")
-      if asked ~= answered then
-        problems[#problems + 1] = ("%d questions and %d answers"):format(asked, answered)
+    if not open then problems[#problems + 1] = name .. " has no Open" end
+    out[#out + 1] = band(name .. " at a glance", nil, glance)
+    if open then out[#out + 1] = band(open.heading, minutes.Open, open.body) end
+    if intro then out[#out + 1] = intro; out[#out + 1] = "" end
+
+    local last
+    for k = 2, #chapter do if chapter[k].heading:match("^%d+%.%d+") then last = k end end
+    for k = 2, #chapter do
+      local s = chapter[k]
+      local number = s.heading:match("^(%d+%.%d+)")
+      if number then
+        local t = talks[number]
+        if t then
+          if not minutes[number] then problems[#problems + 1] = "no minutes for " .. number end
+          out[#out + 1] = band(number .. "  " .. t.title, minutes[number], t.body)
+          talks[number] = nil
+        else problems[#problems + 1] = "no teacher's part for section " .. number end
       end
-      body = before .. questions .. "\n\n" .. band("Answers", nil, answers or "")
+      local body = s.body
+      local before, questions = body:match("^(.-### Check your understanding\n)(.*)$")
+      if questions then
+        local _, asked = ("\n" .. questions):gsub("\n%d+%. ", "")
+        local _, answered = ("\n" .. (answers or "")):gsub("\n%d+%. ", "")
+        if asked ~= answered then
+          problems[#problems + 1] = ("%d questions and %d answers"):format(asked, answered)
+        end
+        body = before .. questions .. "\n\n" .. band("Answers", nil, answers or "")
+      end
+      out[#out + 1] = "## " .. s.heading .. "\n\n" .. body .. "\n"
+      if k == last and close then out[#out + 1] = band(close.heading, minutes.Close, close.body) end
     end
-    out[#out + 1] = "## " .. s.heading .. "\n\n" .. body .. "\n"
+    for number in pairs(talks) do problems[#problems + 1] = "no chapter section " .. number end
   end
-  for number in pairs(talks) do problems[#problems + 1] = "no chapter section " .. number end
+
+  if #days == 0 then
+    local plan, chapter = sections_of(plan_top), sections_of(top)
+    local glance = plan[1].body:match("\n%-%-%-\n+(.*)$")
+    assert(glance, "no '---' above the plan's overview")
+    local title, subtitle, intro = take_title(chapter[1].body)
+    out = { "# " .. title, "\n*" .. subtitle .. "*\n" }
+    meeting(lesson, glance, plan, chapter, intro)
+  else
+    -- The plan's goals, from its first bold line on, sit above both days.
+    local title, subtitle, intro = take_title(top)
+    local goals = plan_top:match("\n(%*%*.*)$")
+    assert(goals, "no goals above the plan's first day")
+    out = { "# " .. title, "\n*" .. subtitle .. "*\n", band(lesson, nil, trim_rules(goals)), intro, "" }
+    for k, day in ipairs(days) do
+      out[#out + 1] = "# " .. day.heading .. "\n"
+      local plan = sections_of(plan_days[k].body)
+      meeting("Day " .. k, "\n" .. plan[1].body, plan, sections_of(day.body))
+    end
+  end
   assert(#problems == 0, "\n  " .. table.concat(problems, "\n  "))
   return table.concat(out, "\n")
 end
@@ -1295,7 +1339,8 @@ local function compile_edition(edition, keys)
     blocks:insert(pandoc.Header(1, pandoc.read(title, READER).blocks[1].content))
     blocks:insert(styled("Subtitle", pandoc.read(protect_spaces(subtitle), READER).blocks[1].content))
     blocks:insert(styled("Date", { pandoc.Str(SERIES .. "  ·  " .. tag) }))
-    -- A two-day chapter's days are level 1 in its Markdown.  They keep that.
+    -- A two-day chapter's days are level 1 in its Markdown.  They keep that, and
+    -- box_filter starts each one on a new page, so a day can be printed alone.
     blocks:extend(doc.blocks)
   end
   if edition == "teacher" then

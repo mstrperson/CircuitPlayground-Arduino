@@ -2,24 +2,34 @@
 -- page numbers at the foot.
 --
 --     osascript lessons/chapters/tools/export_pdf.applescript
+--     osascript lessons/chapters/tools/export_pdf.applescript Chapter02
+--
+-- With a name, only the files that start with it.
 --
 -- Word for Mac asks permission, in a dialog, for a file outside its own folder,
 -- so each one is copied in, exported there, and the PDF copied back, the way
 -- Processing-Sprite's finish_book.applescript does it.  It closes only the files
 -- it opened.
 
-on run
+on run argv
+	set wanted to ""
+	if (count of argv) > 0 then set wanted to item 1 of argv
 	set tools to POSIX path of ((path to me as text) & "::")
 	set work to (POSIX path of (path to home folder)) & "Library/Containers/com.microsoft.Word/Data/cp_editions/"
 	do shell script "mkdir -p " & quoted form of work
+	set made to 0
 	repeat with edition in {"student", "teacher"}
 		set folderPath to tools & "../build/" & edition & "/"
 		set names to paragraphs of (do shell script "cd " & quoted form of folderPath & " 2>/dev/null && ls *.docx 2>/dev/null | grep -v '^~' || true")
 		repeat with n in names
-			if (n as text) is not "" then my export(folderPath, n as text, work)
+			if (n as text) is not "" and (wanted is "" or (n as text) starts with wanted) then
+				my export(folderPath, n as text, work)
+				set made to made + 1
+			end if
 		end repeat
 	end repeat
-	return "done"
+	if made is 0 then error "No Word files to export" & (" " & wanted)
+	return "exported " & made & " PDFs"
 end run
 
 on export(folderPath, docName, work)

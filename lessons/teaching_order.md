@@ -1,8 +1,8 @@
 # Teaching Order
 
-What the teacher talks about in each lesson, and in what order.  This course is
-taught more directly than Processing-Sprite was:  the teacher explains one
-idea, the class does it together, and only then do students work on their own.
+What the teacher talks about in each lesson, and in what order.  The
+teacher explains one idea, the class does it together, and then students work on
+their own.
 
 | Lesson | Meetings | Plan |
 |---|---|---|
@@ -19,10 +19,12 @@ idea, the class does it together, and only then do students work on their own.
 1. **Open** (about 5 minutes).  Review out loud, then today's question.
 2. **Talks.**  Three to five, each one idea, each ending with something on
    every board.  About two thirds of the period.
-3. **Work time** (about 13 minutes).  Several paths, and the student picks
+3. **Work time** (about 10 minutes).  Several paths, and the student picks
    (`chapters/EDITIONS_PLAN.md`, 8).  The tables below were drafted with less time
    and one task each, so each needs its paths when it's written out in full.
-4. **Close** (3 minutes).  Three questions, answered aloud.
+4. **Close** (5 minutes when there's something to turn in, and 3 when there isn't).
+   There's no homework, so students record the video and upload everything to Canvas
+   before they leave.  Ask the closing questions aloud while the videos upload.
 
 **A talk has its chapter section's number.**  Talk 1.4 teaches section 1.4, so the
 teacher's page and the student's page always match.  In the tables below, Talk 1
@@ -34,9 +36,13 @@ the wording to the teacher.  Its labels, and the thinking behind the course, are
 Lesson 2 is still in the first, more scripted form, and gets rewritten once Jason
 has marked up Chapter 1.
 
-**Predict, run, explain.**  Students still guess before they see a result, the
-way they did last quarter.  Then the teacher says why it happened, in the same
-talk.
+**Predict and explain.**  Sometimes students predict what they'll see.  Sometimes they
+see the exciting thing first, and then try to explain it.  Either way, the reason comes
+out in the same talk.
+
+**Four levels.**  Every chapter has them:  Getting Started, Got It Working, Made It
+Mine, and Went Beyond.  Made It Mine is the goal for everyone, and each path says what
+it looks like.
 
 **Type together.**  New code goes up one line at a time, with one sentence about
 each line.
@@ -56,8 +62,8 @@ each line.
 | 18 to 28 | **Talk 3.**  `playTone(440, 200)` | Two numbers:  how high, and how long.  The first counts vibrations per second, called **frequency**.  Bigger is higher.  Try `220`, `440`, `880`. |
 | 28 to 34 | **Talk 4.**  The doorbell | Two `playTone()` lines inside one `if`.  *Ding, dong.* |
 | 34 to 40 | **Talk 5.**  The board does one thing at a time | Put a two-second note on the right button.  While it plays, press the left button.  Nothing happens, because `loop()` is waiting for the note to finish. |
-| 40 to 52 | **Work.**  A sound for each button | Finished early:  use the slide switch as a mute. |
-| 52 to 55 | **Close** | "What does `leftButton()` give you?"  "What are `playTone()`'s two numbers?"  "Why did my second button get ignored?" |
+| 40 to 50 | **Work.**  A sound for each button | Finished early:  use the slide switch as a mute. |
+| 50 to 55 | **Close, and hand in** | "What does `leftButton()` give you?"  "What are `playTone()`'s two numbers?"  "Why did my second button get ignored?" |
 
 **Running late?**  Cut Talk 2, and say it in one sentence during Talk 5.
 
@@ -81,8 +87,8 @@ and I pick the number that matters."
 | 23 to 28 | **Talk 3.**  The Serial Plotter | The same numbers as a picture.  Everyone makes a wave with their hand. |
 | 28 to 34 | **Talk 4.**  Two more sensors | `temperatureF()`:  put a finger on the thermometer.  `soundSensor()`:  near `0` when it's quiet, and it swings above *and* below zero when it's loud. |
 | 34 to 43 | **Talk 5.**  Pick a number that matters | That number is a **threshold**.  Build a night light together:  `if (light < dark)`, light a pixel.  Everyone reads their own numbers first, then picks `dark`. |
-| 43 to 52 | **Work.**  Make the board react to the room | Any sensor, any threshold, a light or a sound. |
-| 52 to 55 | **Close** | "What does a sensor give you?"  "What's a threshold?"  "Why is yours different from your neighbor's?" |
+| 43 to 50 | **Work.**  Make the board react to the room | Any sensor, any threshold, a light or a sound. |
+| 50 to 55 | **Close, and hand in** | "What does a sensor give you?"  "What's a threshold?"  "Why is yours different from your neighbor's?" |
 
 **Running late?**  Cut Talk 4.  Protect Talk 5, because Lesson 5 starts from it.
 
@@ -120,8 +126,8 @@ chose the threshold."
 | 23 to 28 | **Talk 3.**  The two mistakes | An `=` or a `;` on a `#define` line gets swapped in along with the number, and Verify stops.  Show one. |
 | 28 to 35 | **Talk 4.**  Pads become an instrument | One `if` per pad, one named note each.  Do two together. |
 | 35 to 38 | **Talk 5.**  One note at a time | Touch two pads at once.  The notes take turns, for the reason from Lesson 3. |
-| 38 to 52 | **Work.**  Build an instrument and play something on it | *Mary Had a Little Lamb* needs C, D, E, and G.  *Hot Cross Buns* needs C, D, and E. |
-| 52 to 55 | **Close** | "What does `#define` do?"  "Which is easier to read, `262` or `C4`?  Why?" |
+| 38 to 50 | **Work.**  Build an instrument and play something on it | *Mary Had a Little Lamb* needs C, D, E, and G.  *Hot Cross Buns* needs C, D, and E. |
+| 50 to 55 | **Close, and hand in** | "What does `#define` do?"  "Which is easier to read, `262` or `C4`?  Why?" |
 
 **Running late?**  Cut Talk 5.  They'll run into it during work time.
 
